@@ -5,7 +5,7 @@
 [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
 
 <p align="center">
-    <img src="docs/_static/img/MO-Gymnasium-text_small.png" width="500px"/>
+    <img src="https://raw.githubusercontent.com/Farama-Foundation/MO-Gymnasium/main/readme-logo-grey.png" width="500px"/>
 </p>
 
 <!-- start elevator-pitch -->
