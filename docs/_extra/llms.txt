@@ -1,0 +1,38 @@
+# MO-Gymnasium
+
+> MO-Gymnasium is a standardized API and a suite of environments for multi-objective reinforcement learning (MORL). It follows the Gymnasium API, except that rewards are vectors with one entry per objective.
+
+Key points for using MO-Gymnasium:
+
+- Install with `pip install mo-gymnasium`; some environment families need extra dependencies, e.g., `pip install "mo-gymnasium[mujoco]"`, or `pip install "mo-gymnasium[all]"` for all of them.
+- Create environments with `mo_gymnasium.make` (`import mo_gymnasium as mo_gym; env = mo_gym.make("minecart-v0")`). `step` returns `(observation, vector_reward, terminated, truncated, info)`, where `vector_reward` is a NumPy array; its shape and bounds are given by `env.unwrapped.reward_space`.
+- Environment IDs carry a version suffix, e.g., `deep-sea-treasure-v0`, `resource-gathering-v0`, `mo-mountaincar-v0`, `mo-lunar-lander-v3`, `minecart-v0`, `mo-highway-v0` and `mo-halfcheetah-v5`.
+- To use single-objective algorithms, scalarize the reward with `mo_gym.wrappers.LinearReward(env, weight=np.array([...]))`. MORL algorithms that use this API are in [MORL-Baselines](https://github.com/LucasAlegre/morl-baselines).
+
+Every page is also available as markdown by replacing the trailing `/` of its URL with `.md` (e.g., https://mo-gymnasium.farama.org/introduction/api.md), as linked below. These URLs are for the latest release; the docs for the main branch and older releases are at `https://mo-gymnasium.farama.org/main/` and `https://mo-gymnasium.farama.org/v<version>/`.
+
+## Introduction
+
+- [Install](https://mo-gymnasium.farama.org/introduction/install.md): Installing `mo-gymnasium` and the optional dependencies of each environment family
+- [API](https://mo-gymnasium.farama.org/introduction/api.md): Creating environments and the vector reward returned by `step`
+- [Wrappers](https://mo-gymnasium.farama.org/wrappers/wrappers.md): `LinearReward`, `MONormalizeReward`, `MOClipReward`, `MORecordEpisodeStatistics` and `MOMaxAndSkipObservation`
+- [Vector Wrappers](https://mo-gymnasium.farama.org/wrappers/vector_wrappers.md): `MOSyncVectorEnv` and the vector `MORecordEpisodeStatistics`
+- [MORL Baselines](https://mo-gymnasium.farama.org/examples/morl_baselines.md): Implementations of MORL algorithms using MO-Gymnasium
+
+## Environments
+
+- [Grid-World](https://mo-gymnasium.farama.org/environments/grid-world.md): Environments with discrete observation spaces: [Deep-Sea-Treasure](https://mo-gymnasium.farama.org/environments/deep-sea-treasure.md), [Deep-Sea-Treasure-Concave](https://mo-gymnasium.farama.org/environments/deep-sea-treasure-concave.md), [Deep-Sea-Treasure-Mirrored](https://mo-gymnasium.farama.org/environments/deep-sea-treasure-mirrored.md), [Resource-Gathering](https://mo-gymnasium.farama.org/environments/resource-gathering.md), [Four-Room](https://mo-gymnasium.farama.org/environments/four-room.md), [Fruit-Tree](https://mo-gymnasium.farama.org/environments/fruit-tree.md), [Breakable-Bottles](https://mo-gymnasium.farama.org/environments/breakable-bottles.md), [Fishwood](https://mo-gymnasium.farama.org/environments/fishwood.md)
+- [Classic Control](https://mo-gymnasium.farama.org/environments/classical.md): Multi-objective versions of Gymnasium's classic control and Box2D environments: [MO-Mountaincar](https://mo-gymnasium.farama.org/environments/mo-mountaincar.md), [MO-Mountaincarcontinuous](https://mo-gymnasium.farama.org/environments/mo-mountaincarcontinuous.md), [MO-Lunar-Lander](https://mo-gymnasium.farama.org/environments/mo-lunar-lander.md), [MO-Lunar-Lander-Continuous](https://mo-gymnasium.farama.org/environments/mo-lunar-lander-continuous.md)
+- [Miscellaneous](https://mo-gymnasium.farama.org/environments/misc.md): [Water-Reservoir](https://mo-gymnasium.farama.org/environments/water-reservoir.md), [Minecart](https://mo-gymnasium.farama.org/environments/minecart.md), [Minecart-Deterministic](https://mo-gymnasium.farama.org/environments/minecart-deterministic.md), [Minecart-Rgb](https://mo-gymnasium.farama.org/environments/minecart-rgb.md), [MO-Highway](https://mo-gymnasium.farama.org/environments/mo-highway.md)
+- [MuJoCo](https://mo-gymnasium.farama.org/environments/mujoco.md): Multi-objective versions of the Gymnasium MuJoCo environments: [MO-Reacher](https://mo-gymnasium.farama.org/environments/mo-reacher.md), [MO-Hopper](https://mo-gymnasium.farama.org/environments/mo-hopper.md), [MO-Halfcheetah](https://mo-gymnasium.farama.org/environments/mo-halfcheetah.md), [MO-Walker2D](https://mo-gymnasium.farama.org/environments/mo-walker2d.md), [MO-Ant](https://mo-gymnasium.farama.org/environments/mo-ant.md), [MO-Swimmer](https://mo-gymnasium.farama.org/environments/mo-swimmer.md), [MO-Humanoid](https://mo-gymnasium.farama.org/environments/mo-humanoid.md)
+
+## Tutorials
+
+- [Creating a custom environment](https://mo-gymnasium.farama.org/tutorials/custom_env.md): Creating, registering, testing and instantiating a custom multi-objective environment
+
+## Optional
+
+- [Citation](https://mo-gymnasium.farama.org/examples/citation.md)
+- [List of Publications](https://mo-gymnasium.farama.org/examples/publications.md)
+- [Release notes](https://mo-gymnasium.farama.org/release_notes.md)
+- [Source code](https://github.com/Farama-Foundation/MO-Gymnasium)
