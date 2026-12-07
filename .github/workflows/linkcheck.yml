@@ -1,0 +1,43 @@
+name: Check documentation links
+
+on:
+  schedule:
+    # 00:00 UTC on the 1st and 15th of every month (~every two weeks)
+    - cron: '0 0 1,15 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linkcheck:
+    name: Sphinx linkcheck
+    runs-on: ubuntu-latest
+    env:
+      SPHINX_GITHUB_CHANGELOG_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+            python-version: '3.11'
+
+      - name: Install docs requirements
+        run: pip install -r docs/requirements.txt
+
+      - name: Install MO-Gymnasium
+        run: pip install -e .[all]
+
+      - name: Build env docs
+        run: python docs/_scripts/gen_env_docs.py
+
+      - name: Check links
+        run: python docs/_scripts/linkcheck.py -v
+
+      - name: Upload linkcheck report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: linkcheck-report
+          path: _build/linkcheck/
