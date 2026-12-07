@@ -92,6 +92,7 @@ html_baseurl = "https://mo-gymnasium.farama.org"
 html_copy_source = False
 html_favicon = "_static/img/favicon.svg"
 html_theme_options = {
+    "gtag": "G-4VNKH0D2RR",
     "light_logo": "img/MO-Gymnasium.svg",
     "dark_logo": "img/MO-Gymnasium-white.svg",
     "description": "MO-Gymnasium is a standardized API and a suite of environments for multi-objective reinforcement learning (MORL)",
