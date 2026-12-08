@@ -5,7 +5,11 @@
 [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
 
 <p align="center">
-    <img src="https://raw.githubusercontent.com/Farama-Foundation/MO-Gymnasium/main/readme-logo-grey.png" width="500px"/>
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/_static/img/MO-Gymnasium-text_small-transparent-white.png">
+      <source media="(prefers-color-scheme: light)" srcset="docs/_static/img/MO-Gymnasium-text_small-transparent.png">
+      <img alt="MO-Gymnasium" src="https://raw.githubusercontent.com/Farama-Foundation/MO-Gymnasium/main/docs/_static/img/MO-Gymnasium-text_small-transparent.png" width="500px">
+    </picture>
 </p>
 
 <!-- start elevator-pitch -->
