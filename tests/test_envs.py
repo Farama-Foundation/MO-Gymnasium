@@ -257,6 +257,23 @@ def test_concave_pf_dst_no_discount():
         np.testing.assert_array_almost_equal(desired, actual, decimal=2)
 
 
+@pytest.mark.parametrize("env_id", ["deep-sea-treasure-v0", "deep-sea-treasure-concave-v0", "deep-sea-treasure-mirrored-v0"])
+def test_dst_float_state_in_observation_space(env_id):
+    env = mo_gym.make(env_id, float_state=True)
+    obs, _ = env.reset(seed=0)
+    assert env.observation_space.contains(obs)
+
+    # Walk along the surface to the far right of the map, then down the last column.
+    for action in [3] * 25 + [1] * 15:
+        obs, _, terminated, _, _ = env.step(action)
+        assert env.observation_space.contains(obs), obs
+        if terminated:
+            break
+
+    # The walk ends in the bottom right cell, which is exactly the upper bound.
+    np.testing.assert_array_equal(obs, env.observation_space.high)
+
+
 def test_pf_fruit_tree():
     env = mo_gym.make("fruit-tree-v0")
     depth = 6

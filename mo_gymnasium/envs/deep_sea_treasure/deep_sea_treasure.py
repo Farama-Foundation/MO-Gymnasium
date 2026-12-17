@@ -114,7 +114,7 @@ class DeepSeaTreasure(gym.Env, EzPickle):
 
     ## Arguments
     - dst_map: the map of the deep sea treasure. Default is the convex map from Yang et al. (2019). To change, use `mo_gymnasium.make("DeepSeaTreasure-v0", dst_map=CONCAVE_MAP | MIRRORED_MAP).`
-    - float_state: if True, the state is a 2D continuous box with values in [0.0, 1.0] for the x and y coordinates of the submarine.
+    - float_state: if True, the state is a 2D continuous box with values in [0.0, 0.1 * (size - 1)] for the row and column coordinates of the submarine, i.e. [0.0, 1.0] on the 11x11 maps and up to 1.9 for the columns of the mirrored map.
 
     ## Credits
     The code was adapted from: [Yang's source](https://github.com/RunzheYang/MORL).
@@ -155,7 +155,8 @@ class DeepSeaTreasure(gym.Env, EzPickle):
         # state space specification: 2-dimensional discrete box
         obs_type = np.float32 if self.float_state else np.int32
         if self.float_state:
-            self.observation_space = Box(low=0.0, high=1.0, shape=(2,), dtype=obs_type)
+            high = ((np.array(self.sea_map.shape) - 1) * 0.1).astype(obs_type)
+            self.observation_space = Box(low=0.0, high=high, shape=(2,), dtype=obs_type)
         else:
             self.observation_space = Box(low=0, high=len(self.sea_map[0]), shape=(2,), dtype=obs_type)
 
