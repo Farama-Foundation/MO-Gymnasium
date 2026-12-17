@@ -1,4 +1,3 @@
-import random
 from os import path
 from typing import Optional
 
@@ -128,7 +127,7 @@ class FourRoom(gym.Env, EzPickle):
         super().reset(seed=seed)
 
         self.state = (
-            random.choice(self.initial),
+            self.initial[self.np_random.integers(len(self.initial))],
             tuple(0 for _ in range(len(self.shape_ids))),
         )
         if self.render_mode == "human":
