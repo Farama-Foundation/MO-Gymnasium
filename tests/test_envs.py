@@ -40,6 +40,23 @@ def test_minecart_rgb_observations_do_not_share_pixels():
         env.close()
 
 
+def test_minecart_rgb_reset_observation_shows_the_reset_state():
+    """After steps under another seed, reset(seed) returns the same image as a fresh env."""
+    fresh = mo_gym.make("minecart-rgb-v0")
+    env = mo_gym.make("minecart-rgb-v0")
+    try:
+        expected, _ = fresh.reset(seed=0)
+        env.reset(seed=1)
+        for _ in range(3):
+            last_obs, _, _, _, _ = env.step(3)
+        assert not np.array_equal(last_obs, expected)
+        reset_obs, _ = env.reset(seed=0)
+        np.testing.assert_array_equal(reset_obs, expected)
+    finally:
+        fresh.close()
+        env.close()
+
+
 def test_minecart_mined_ore_follows_reset_seed():
     """The resources drawn by MINE come from the seeded env.np_random, not the global numpy RNG."""
     # Accelerate along the start heading to the mine at (0.84, 0.84), coast, brake inside its
