@@ -48,7 +48,7 @@ The episode terminates when the agent reaches a treasure.
 ## Arguments
 
 - dst_map: the map of the deep sea treasure. Default is the convex map from Yang et al. (2019). To change, use `mo_gymnasium.make("DeepSeaTreasure-v0", dst_map=CONCAVE_MAP | MIRRORED_MAP).`
-- float_state: if True, the state is a 2D continuous box with values in [0.0, 1.0] for the x and y coordinates of the submarine.
+- float_state: if True, the state is a 2D continuous box with values in [0.0, 0.1 \* (size - 1)] for the row and column coordinates of the submarine, i.e. [0.0, 1.0] on the 11x11 maps and up to 1.9 for the columns of the mirrored map.
 
 ## Credits
 
