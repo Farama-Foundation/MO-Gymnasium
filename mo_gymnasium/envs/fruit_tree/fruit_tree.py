@@ -270,7 +270,7 @@ class FruitTreeEnv(gym.Env, EzPickle):
 
     def __init__(self, depth=6, render_mode: Optional[str] = None):
         assert depth in [5, 6, 7], "Depth must be 5, 6 or 7."
-        EzPickle.__init__(self, depth)
+        EzPickle.__init__(self, depth, render_mode)
 
         self.render_mode = render_mode
         self.reward_dim = 6

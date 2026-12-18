@@ -1,3 +1,4 @@
+import copy
 import pickle
 
 import gymnasium as gym
@@ -382,3 +383,18 @@ def test_mountaincar_terminal_reward_in_space(env_id):
     assert terminated
     assert env.unwrapped.reward_space.contains(reward)
     env.close()
+
+
+@pytest.mark.parametrize(
+    "env_id, kwargs, attribute, expected",
+    [
+        ("water-reservoir-v0", {"initial_state": np.array([10.0], dtype=np.float32)}, "initial_state", np.array([10.0])),
+        ("fruit-tree-v0", {"depth": 5, "render_mode": "rgb_array"}, "render_mode", "rgb_array"),
+    ],
+)
+@pytest.mark.parametrize("clone", [lambda env: pickle.loads(pickle.dumps(env)), copy.deepcopy], ids=["pickle", "deepcopy"])
+def test_ezpickle_keeps_every_argument(env_id, kwargs, attribute, expected, clone):
+    """A pickled or deep-copied env must be rebuilt with the arguments it was created with."""
+    env = mo_gym.make(env_id, **kwargs).unwrapped
+    copied = clone(env)
+    np.testing.assert_array_equal(getattr(copied, attribute), expected)
