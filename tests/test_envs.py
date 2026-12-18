@@ -80,6 +80,49 @@ def test_four_room_start_cell_follows_reset_seed():
     assert len({start(env, seed) for seed in range(20)}) > 1
 
 
+def test_four_room_default_observation_space_is_unchanged():
+    """The default maze keeps its observation space."""
+    env = mo_gym.make("four-room-v0").unwrapped
+    assert env.observation_space.shape == (14,)
+    np.testing.assert_array_equal(env.observation_space.low, np.zeros(14))
+    np.testing.assert_array_equal(env.observation_space.high, 13 * np.ones(14))
+
+
+def test_four_room_wide_maze_observations_stay_in_observation_space():
+    """A wide custom maze keeps the column coordinate inside the observation space."""
+    maze = np.array(
+        [
+            [" ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", "G"],
+            [" ", "1", " ", " ", "X", " ", "2", " ", " ", "X", " ", "3", " "],
+            ["_", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " "],
+        ]
+    )
+    env = mo_gym.make("four-room-v0", maze=maze)
+    space = env.observation_space
+    assert space.high[0] == 3 and space.high[1] == 13
+    obs, _ = env.reset(seed=0)
+    assert obs in space
+    env.action_space.seed(0)
+    max_col = 0
+    for _ in range(2000):
+        obs, _, terminated, truncated, _ = env.step(env.action_space.sample())
+        assert obs in space
+        max_col = max(max_col, obs[1])
+        if terminated or truncated:
+            obs, _ = env.reset()
+            assert obs in space
+    assert max_col >= 3, "the rollout must reach columns beyond the row count"
+
+
+@pytest.mark.parametrize("digit", ["0", "4", "9"])
+def test_four_room_unsupported_shape_digit_raises_value_error(digit):
+    """A shape digit without a reward component is rejected when the env is built."""
+    maze = FOUR_ROOM_MAZE.copy()
+    maze[1, 1] = digit
+    with pytest.raises(ValueError, match="only 1, 2 and 3"):
+        mo_gym.make("four-room-v0", maze=maze)
+
+
 @pytest.mark.parametrize(
     "spec",
     all_testing_env_specs,

@@ -79,7 +79,7 @@ class FourRoom(gym.Env, EzPickle):
                 _ indicates an initial state (there can be multiple, and one is selected at random
                     at the start of each episode)
                 X indicates a barrier
-                0, 1, .... 9 indicates the type of shape to be placed in the corresponding cell
+                1, 2, 3 indicates the type of shape to be placed in the corresponding cell
                 entries containing other characters are treated as regular empty cells
         """
         EzPickle.__init__(self, render_mode, maze)
@@ -107,13 +107,15 @@ class FourRoom(gym.Env, EzPickle):
                     self.initial.append((r, c))
                 elif maze[r, c] == "X":
                     self.occupied.add((r, c))
-                elif maze[r, c] in {"0", "1", "2", "3", "4", "5", "6", "7", "8", "9"}:
+                elif maze[r, c] in self.all_shapes:
                     self.shape_ids[(r, c)] = len(self.shape_ids)
+                elif maze[r, c] in set("0123456789"):
+                    raise ValueError(f"Unsupported shape type {str(maze[r, c])!r} at {(r, c)}: only 1, 2 and 3 are supported.")
 
         self.action_space = Discrete(4)
         self.observation_space = Box(
             low=np.zeros(2 + len(self.shape_ids)),
-            high=len(self.maze) * np.ones(2 + len(self.shape_ids)),
+            high=np.array([self.height, self.width] + [self.height] * len(self.shape_ids)),
             dtype=np.int32,
         )
         self.reward_space = Box(low=0, high=1, shape=(3,))
