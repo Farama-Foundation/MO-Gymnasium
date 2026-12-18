@@ -8,6 +8,7 @@ from gymnasium.utils.env_checker import check_env, data_equivalence
 from gymnasium.utils.env_match import check_environments_match
 
 import mo_gymnasium as mo_gym
+from mo_gymnasium.envs.four_room.four_room import MAZE as FOUR_ROOM_MAZE
 
 
 all_testing_env_specs = []
@@ -36,6 +37,46 @@ def test_minecart_rgb_observations_do_not_share_pixels():
         np.testing.assert_array_equal(env.unwrapped.get_state(update=False), expected)
     finally:
         env.close()
+
+
+def test_minecart_mined_ore_follows_reset_seed():
+    """The resources drawn by MINE come from the seeded env.np_random, not the global numpy RNG."""
+    # Accelerate along the start heading to the mine at (0.84, 0.84), coast, brake inside its
+    # radius, then mine. Actions: ACT_MINE, ACT_LEFT, ACT_RIGHT, ACT_ACCEL, ACT_BRAKE, ACT_NONE = range(6).
+    plan = [3, 3, 3, 5, 5, 4] + [0] * 3
+
+    def rollout():
+        env = mo_gym.make("minecart-v0")
+        obs, _ = env.reset(seed=42)
+        trace = [obs]
+        for action in plan:
+            obs, reward, _, _, _ = env.step(action)
+            trace.append(obs)
+            trace.append(reward)
+        env.close()
+        return trace
+
+    first, second = rollout(), rollout()
+    assert np.any(first[-2][-2:] > 0), "the plan must mine something"
+    for a, b in zip(first, second):
+        np.testing.assert_array_equal(a, b)
+
+
+def test_four_room_start_cell_follows_reset_seed():
+    """With several start cells, reset(seed=...) picks the same one every time."""
+    maze = FOUR_ROOM_MAZE.copy()
+    maze[12, 1:6] = "_"
+
+    def start(env, seed):
+        return tuple(env.reset(seed=seed)[0][:2].tolist())
+
+    for seed in range(5):
+        envs = [mo_gym.make("four-room-v0", maze=maze) for _ in range(2)]
+        starts = [start(env, seed) for env in envs for _ in range(3)]
+        assert len(set(starts)) == 1
+    # the seed does select among the start cells
+    env = mo_gym.make("four-room-v0", maze=maze)
+    assert len({start(env, seed) for seed in range(20)}) > 1
 
 
 @pytest.mark.parametrize(

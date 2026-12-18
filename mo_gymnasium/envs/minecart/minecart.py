@@ -506,7 +506,7 @@ class Minecart(gym.Env, EzPickle):
 
             if mine.mineable(self.cart):
                 cart_free = self.capacity - np.sum(self.cart.content)
-                mined = mine.mine()
+                mined = mine.mine(self.np_random)
                 total_mined = np.sum(mined)
                 if total_mined > cart_free:
                     # Scale mined content to remaining capacity
@@ -710,14 +710,17 @@ class Mine:
     def mineable(self, cart):
         return self.distance(cart) <= MINE_RADIUS * MINE_SCALE * CART_SCALE
 
-    def mine(self):
+    def mine(self, random_state=None):
         """Generates collected resources according to the mine's random
         distribution
+
+        Arguments:
+            random_state -- numpy Generator to draw from, the global numpy RNG if None
 
         Returns:
             list -- list of collected resources
         """
-        return [max(0.0, dist.rvs()) for dist in self.distributions]
+        return [max(0.0, dist.rvs(random_state=random_state)) for dist in self.distributions]
 
     def distribution_means(self):
         """
