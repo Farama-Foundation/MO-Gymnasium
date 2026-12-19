@@ -51,7 +51,7 @@ is used to indicate the environment index which has a terminated or truncated ep
 > For a vectorized environments the output will be in the form of (be careful to first wrap the env into vector before applying MORewordStatistics):
 
 > ```default
-> >>> infos = { 
+> >>> infos = {
 > ...     "episode": {
 > ...         "r": "<array of cumulative reward for each done sub-environment (2d array, shape (num_envs, dim_reward))>",
 > ...         "dr": "<array of discounted reward for each done sub-environment (2d array, shape (num_envs, dim_reward))>",

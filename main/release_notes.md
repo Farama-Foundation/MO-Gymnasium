@@ -1,236 +1,243 @@
 # Release Notes
 
-## v1.3.3: MO-Gymnasium 1.3.3 Release: New pixel art, drop Python 3.10, bug fixes, and more
+## MO-Gymnasium 1.3.3 Release: New pixel art, drop Python 3.10, bug fixes, and more
 
-*Released on 2026-11-25 - [GitHub](https://github.com/Farama-Foundation/MO-Gymnasium/releases/tag/v1.3.3) - [PyPI](https://pypi.org/project/mo-gymnasium/v1.3.3/)*
+*Released on 2026-11-25 - [GitHub](https://github.com/Farama-Foundation/MO-Gymnasium/releases/tag/v1.3.3) - [PyPI](https://pypi.org/project/mo-gymnasium/1.3.3/)*
 
-<h2>What's Changed</h2>
-<ul>
-<li>Python 3.10 on Build Docs workflow by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/LucasAlegre/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/LucasAlegre">@LucasAlegre</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3926739783" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/124" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/124/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/124">#124</a></li>
-<li>Avoid full pygame.init() when rendering for faster startup by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/RewardGuard/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/RewardGuard">@RewardGuard</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4764565278" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/137" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/137/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/137">#137</a></li>
-<li>Switch to pygame-ce, remove redundant dependency defintions by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/jkterry1/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/jkterry1">@jkterry1</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4761182853" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/136" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/136/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/136">#136</a></li>
-<li>Docs: show a screenshot for envs without rgb_array rendering (fixes missing fishwood figure) by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/BolunDai0216/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/BolunDai0216">@BolunDai0216</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4817920968" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/139" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/139/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/139">#139</a></li>
-<li>Python 3.14 support by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/LucasAlegre/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/LucasAlegre">@LucasAlegre</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4550680262" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/128" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/128/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/128">#128</a></li>
-<li>Fix tests badge showing failing while main is passing by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/philipmk42/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/philipmk42">@philipmk42</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4829737213" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/141" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/141/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/141">#141</a></li>
-<li>chore(docs): update to use celshast by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Trenza1ore/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Trenza1ore">@Trenza1ore</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4921204337" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/143" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/143/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/143">#143</a></li>
-<li>Potential fix for code scanning alert no. 2: Workflow does not contain permissions by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/jkterry1/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/jkterry1">@jkterry1</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5043675949" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/146" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/146/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/146">#146</a></li>
-<li>Potential fix for code scanning alert no. 3: Workflow does not contain permissions by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/jkterry1/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/jkterry1">@jkterry1</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5043675783" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/145" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/145/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/145">#145</a></li>
-<li>Bump actions/setup-python from 2 to 7 by <a class="user-mention notranslate" data-hovercard-type="organization" data-hovercard-url="/orgs/dependabot/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/dependabot">@dependabot</a>[bot] in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5044089592" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/149" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/149/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/149">#149</a></li>
-<li>Bump actions/download-artifact from 4 to 8 by <a class="user-mention notranslate" data-hovercard-type="organization" data-hovercard-url="/orgs/dependabot/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/dependabot">@dependabot</a>[bot] in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5044089953" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/150" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/150/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/150">#150</a></li>
-<li>Bump actions/upload-artifact from 4 to 7 by <a class="user-mention notranslate" data-hovercard-type="organization" data-hovercard-url="/orgs/dependabot/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/dependabot">@dependabot</a>[bot] in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5044088868" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/147" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/147/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/147">#147</a></li>
-<li>Bump actions/checkout from 2 to 7 by <a class="user-mention notranslate" data-hovercard-type="organization" data-hovercard-url="/orgs/dependabot/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/dependabot">@dependabot</a>[bot] in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5044089185" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/148" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/148/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/148">#148</a></li>
-<li>Reset discounted episode returns between episodes in vectorized MORecordEpisodeStatistics by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/teddytennant/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/teddytennant">@teddytennant</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4840843397" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/142" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/142/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/142">#142</a></li>
-<li>Fix order of objectives in DST reward space documentation by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/AsadJeewa/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/AsadJeewa">@AsadJeewa</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5183944976" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/153" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/153/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/153">#153</a></li>
-<li>Validate the arguments of MONormalizeReward and MOClipReward by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/DenisDrobyshev/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/DenisDrobyshev">@DenisDrobyshev</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5173174861" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/151" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/151/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/151">#151</a></li>
-<li>Include the goal-step time penalty in MountainCar reward_space by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/teddytennant/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/teddytennant">@teddytennant</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5367323086" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/155" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/155/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/155">#155</a></li>
-<li>Fix misspelled incremental_frame_skip on Minecart by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/teddytennant/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/teddytennant">@teddytennant</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5401012728" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/156" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/156/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/156">#156</a></li>
-<li>Drop Python 3.10 support by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/jyotirmaypaliwal/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/jyotirmaypaliwal">@jyotirmaypaliwal</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5773386333" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/162" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/162/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/162">#162</a></li>
-<li>Fix CI failures from shared reward weights and Minecart pixels by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/jyotirmaypaliwal/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/jyotirmaypaliwal">@jyotirmaypaliwal</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5775732452" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/163" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/163/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/163">#163</a></li>
-<li>Support the Gymnasium async worker semaphore by <a class="user-mention notranslate" data-hovercard-type="organization" data-hovercard-url="/orgs/antonsoo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/antonsoo">@antonsoo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5787620710" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/164" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/164/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/164">#164</a></li>
-<li>Clear pending autoreset after an explicit async reset by <a class="user-mention notranslate" data-hovercard-type="organization" data-hovercard-url="/orgs/antonsoo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/antonsoo">@antonsoo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5787631687" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/165" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/165/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/165">#165</a></li>
-<li>Fix MORecordEpisodeStatistics ignoring a custom stats_key by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mottopanikeiku/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mottopanikeiku">@mottopanikeiku</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5828386400" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/166" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/166/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/166">#166</a></li>
-<li>Count every transition in MORecordEpisodeStatistics with same-step autoreset by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mottopanikeiku/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mottopanikeiku">@mottopanikeiku</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5881474987" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/168" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/168/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/168">#168</a></li>
-<li>Preserve vector episode statistics during masked reset by <a class="user-mention notranslate" data-hovercard-type="organization" data-hovercard-url="/orgs/antonsoo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/antonsoo">@antonsoo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5891467105" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/170" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/170/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/170">#170</a></li>
-<li>Keep reward normalization within each episode by <a class="user-mention notranslate" data-hovercard-type="organization" data-hovercard-url="/orgs/antonsoo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/antonsoo">@antonsoo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5905171881" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/171" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/171/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/171">#171</a></li>
-<li>Bump pyupgrade to v3.22.0 to fix pre-commit on Python 3.14 by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/LucasAlegre/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/LucasAlegre">@LucasAlegre</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6205070500" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/174" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/174/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/174">#174</a></li>
-<li>Use SVG favicon so it stays sharp on high-DPI screens by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/BolunDai0216/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/BolunDai0216">@BolunDai0216</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6535406191" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/176" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/176/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/176">#176</a></li>
-<li>Fix homepage logo visibility in dark mode by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/jyotirmaypaliwal/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/jyotirmaypaliwal">@jyotirmaypaliwal</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6538808083" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/177" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/177/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/177">#177</a></li>
-<li>Discount the resource-gathering Pareto front from the first step by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Sonica-B/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Sonica-B">@Sonica-B</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6346286302" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/175" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/175/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/175">#175</a></li>
-<li>Fix observations when frame skipping ends early by <a class="user-mention notranslate" data-hovercard-type="organization" data-hovercard-url="/orgs/antonsoo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/antonsoo">@antonsoo</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5891439721" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/169" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/169/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/169">#169</a></li>
-<li>Complete Four Room pixel art update and fix CI (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5706704480" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/161" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/161/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/161">#161</a>) by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/jyotirmaypaliwal/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/jyotirmaypaliwal">@jyotirmaypaliwal</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5843833409" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/167" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/167/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/167">#167</a></li>
-<li>Use new pixel art for Fruit Tree (<a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5524904132" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/158" data-hovercard-type="issue" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/issues/158/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/issues/158">#158</a>) by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/rahulkhandur/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/rahulkhandur">@rahulkhandur</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5706504709" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/160" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/160/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/160">#160</a></li>
-</ul>
-<h2>New Contributors</h2>
-<ul>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/RewardGuard/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/RewardGuard">@RewardGuard</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4764565278" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/137" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/137/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/137">#137</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/jkterry1/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/jkterry1">@jkterry1</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4761182853" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/136" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/136/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/136">#136</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/BolunDai0216/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/BolunDai0216">@BolunDai0216</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4817920968" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/139" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/139/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/139">#139</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/philipmk42/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/philipmk42">@philipmk42</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4829737213" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/141" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/141/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/141">#141</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Trenza1ore/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Trenza1ore">@Trenza1ore</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4921204337" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/143" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/143/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/143">#143</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="organization" data-hovercard-url="/orgs/dependabot/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/dependabot">@dependabot</a>[bot] made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5044089592" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/149" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/149/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/149">#149</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/teddytennant/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/teddytennant">@teddytennant</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="4840843397" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/142" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/142/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/142">#142</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/AsadJeewa/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/AsadJeewa">@AsadJeewa</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5183944976" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/153" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/153/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/153">#153</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/DenisDrobyshev/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/DenisDrobyshev">@DenisDrobyshev</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5173174861" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/151" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/151/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/151">#151</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/jyotirmaypaliwal/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/jyotirmaypaliwal">@jyotirmaypaliwal</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5773386333" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/162" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/162/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/162">#162</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="organization" data-hovercard-url="/orgs/antonsoo/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/antonsoo">@antonsoo</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5787620710" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/164" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/164/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/164">#164</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mottopanikeiku/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mottopanikeiku">@mottopanikeiku</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5828386400" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/166" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/166/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/166">#166</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Sonica-B/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Sonica-B">@Sonica-B</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="6346286302" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/175" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/175/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/175">#175</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/rahulkhandur/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/rahulkhandur">@rahulkhandur</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="5706504709" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/160" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/160/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/160">#160</a></li>
-</ul>
-<p><strong>Full Changelog</strong>: <a class="commit-link" href="https://github.com/Farama-Foundation/MO-Gymnasium/compare/v-1.3.2...v1.3.3"><tt>v-1.3.2...v1.3.3</tt></a></p>
+### What’s Changed
 
-## v-1.3.2: MO-Gymnasium 1.3.2 Release: Numpy 2.0, MOAyncVectorEnv, and more
+* Python 3.10 on Build Docs workflow by @LucasAlegre in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/124](https://github.com/Farama-Foundation/MO-Gymnasium/pull/124)
+* Avoid full pygame.init() when rendering for faster startup by @RewardGuard in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/137](https://github.com/Farama-Foundation/MO-Gymnasium/pull/137)
+* Switch to pygame-ce, remove redundant dependency defintions by @jkterry1 in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/136](https://github.com/Farama-Foundation/MO-Gymnasium/pull/136)
+* Docs: show a screenshot for envs without rgb_array rendering (fixes missing fishwood figure) by @BolunDai0216 in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/139](https://github.com/Farama-Foundation/MO-Gymnasium/pull/139)
+* Python 3.14 support by @LucasAlegre in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/128](https://github.com/Farama-Foundation/MO-Gymnasium/pull/128)
+* Fix tests badge showing failing while main is passing by @philipmk42 in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/141](https://github.com/Farama-Foundation/MO-Gymnasium/pull/141)
+* chore(docs): update to use celshast by @Trenza1ore in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/143](https://github.com/Farama-Foundation/MO-Gymnasium/pull/143)
+* Potential fix for code scanning alert no. 2: Workflow does not contain permissions by @jkterry1 in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/146](https://github.com/Farama-Foundation/MO-Gymnasium/pull/146)
+* Potential fix for code scanning alert no. 3: Workflow does not contain permissions by @jkterry1 in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/145](https://github.com/Farama-Foundation/MO-Gymnasium/pull/145)
+* Bump actions/setup-python from 2 to 7 by @dependabot[bot] in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/149](https://github.com/Farama-Foundation/MO-Gymnasium/pull/149)
+* Bump actions/download-artifact from 4 to 8 by @dependabot[bot] in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/150](https://github.com/Farama-Foundation/MO-Gymnasium/pull/150)
+* Bump actions/upload-artifact from 4 to 7 by @dependabot[bot] in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/147](https://github.com/Farama-Foundation/MO-Gymnasium/pull/147)
+* Bump actions/checkout from 2 to 7 by @dependabot[bot] in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/148](https://github.com/Farama-Foundation/MO-Gymnasium/pull/148)
+* Reset discounted episode returns between episodes in vectorized MORecordEpisodeStatistics by @teddytennant in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/142](https://github.com/Farama-Foundation/MO-Gymnasium/pull/142)
+* Fix order of objectives in DST reward space documentation by @AsadJeewa in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/153](https://github.com/Farama-Foundation/MO-Gymnasium/pull/153)
+* Validate the arguments of MONormalizeReward and MOClipReward by @DenisDrobyshev in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/151](https://github.com/Farama-Foundation/MO-Gymnasium/pull/151)
+* Include the goal-step time penalty in MountainCar reward_space by @teddytennant in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/155](https://github.com/Farama-Foundation/MO-Gymnasium/pull/155)
+* Fix misspelled incremental_frame_skip on Minecart by @teddytennant in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/156](https://github.com/Farama-Foundation/MO-Gymnasium/pull/156)
+* Drop Python 3.10 support by @jyotirmaypaliwal in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/162](https://github.com/Farama-Foundation/MO-Gymnasium/pull/162)
+* Fix CI failures from shared reward weights and Minecart pixels by @jyotirmaypaliwal in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/163](https://github.com/Farama-Foundation/MO-Gymnasium/pull/163)
+* Support the Gymnasium async worker semaphore by @antonsoo in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/164](https://github.com/Farama-Foundation/MO-Gymnasium/pull/164)
+* Clear pending autoreset after an explicit async reset by @antonsoo in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/165](https://github.com/Farama-Foundation/MO-Gymnasium/pull/165)
+* Fix MORecordEpisodeStatistics ignoring a custom stats_key by @mottopanikeiku in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/166](https://github.com/Farama-Foundation/MO-Gymnasium/pull/166)
+* Count every transition in MORecordEpisodeStatistics with same-step autoreset by @mottopanikeiku in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/168](https://github.com/Farama-Foundation/MO-Gymnasium/pull/168)
+* Preserve vector episode statistics during masked reset by @antonsoo in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/170](https://github.com/Farama-Foundation/MO-Gymnasium/pull/170)
+* Keep reward normalization within each episode by @antonsoo in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/171](https://github.com/Farama-Foundation/MO-Gymnasium/pull/171)
+* Bump pyupgrade to v3.22.0 to fix pre-commit on Python 3.14 by @LucasAlegre in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/174](https://github.com/Farama-Foundation/MO-Gymnasium/pull/174)
+* Use SVG favicon so it stays sharp on high-DPI screens by @BolunDai0216 in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/176](https://github.com/Farama-Foundation/MO-Gymnasium/pull/176)
+* Fix homepage logo visibility in dark mode by @jyotirmaypaliwal in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/177](https://github.com/Farama-Foundation/MO-Gymnasium/pull/177)
+* Discount the resource-gathering Pareto front from the first step by @Sonica-B in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/175](https://github.com/Farama-Foundation/MO-Gymnasium/pull/175)
+* Fix observations when frame skipping ends early by @antonsoo in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/169](https://github.com/Farama-Foundation/MO-Gymnasium/pull/169)
+* Complete Four Room pixel art update and fix CI (#161) by @jyotirmaypaliwal in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/167](https://github.com/Farama-Foundation/MO-Gymnasium/pull/167)
+* Use new pixel art for Fruit Tree (#158) by @rahulkhandur in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/160](https://github.com/Farama-Foundation/MO-Gymnasium/pull/160)
 
-*Released on 2026-02-11 - [GitHub](https://github.com/Farama-Foundation/MO-Gymnasium/releases/tag/v-1.3.2) - [PyPI](https://pypi.org/project/mo-gymnasium/v-1.3.2/)*
+### New Contributors
 
-<h2>What's Changed</h2>
-<ul>
-<li>Deep sea treasure We have found that there is an error in the \_is_valid_state of the environment. by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Daiki04/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Daiki04">@Daiki04</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2731716001" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/112" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/112/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/112">#112</a></li>
-<li>Bugfix Four Room rendering by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Johnathan-L-Gross/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Johnathan-L-Gross">@Johnathan-L-Gross</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2824281465" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/113" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/113/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/113">#113</a></li>
-<li>Remove python 3.8 by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/ffelten/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/ffelten">@ffelten</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3192867693" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/118" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/118/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/118">#118</a></li>
-<li>Update pre-commit hooks by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/ffelten/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/ffelten">@ffelten</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3192856581" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/117" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/117/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/117">#117</a></li>
-<li>Add MOAsyncVectorEnv wrapper by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/JaydenTeoh/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/JaydenTeoh">@JaydenTeoh</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2903569081" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/115" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/115/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/115">#115</a></li>
-<li>Support Numpy 2.0 and Bump Python Version by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/LucasAlegre/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/LucasAlegre">@LucasAlegre</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3754090036" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/120" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/120/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/120">#120</a></li>
-<li>Change Python version in build-docs-dev.yml by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/LucasAlegre/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/LucasAlegre">@LucasAlegre</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="3758897636" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/121" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/121/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/121">#121</a></li>
-</ul>
-<h2>New Contributors</h2>
-<ul>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Daiki04/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Daiki04">@Daiki04</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2731716001" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/112" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/112/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/112">#112</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Johnathan-L-Gross/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Johnathan-L-Gross">@Johnathan-L-Gross</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2824281465" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/113" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/113/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/113">#113</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/JaydenTeoh/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/JaydenTeoh">@JaydenTeoh</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2903569081" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/115" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/115/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/115">#115</a></li>
-</ul>
-<p><strong>Full Changelog</strong>: <a class="commit-link" href="https://github.com/Farama-Foundation/MO-Gymnasium/compare/v1.3.1...v-1.3.2"><tt>v1.3.1...v-1.3.2</tt></a></p>
+* @RewardGuard made their first contribution in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/137](https://github.com/Farama-Foundation/MO-Gymnasium/pull/137)
+* @jkterry1 made their first contribution in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/136](https://github.com/Farama-Foundation/MO-Gymnasium/pull/136)
+* @BolunDai0216 made their first contribution in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/139](https://github.com/Farama-Foundation/MO-Gymnasium/pull/139)
+* @philipmk42 made their first contribution in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/141](https://github.com/Farama-Foundation/MO-Gymnasium/pull/141)
+* @Trenza1ore made their first contribution in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/143](https://github.com/Farama-Foundation/MO-Gymnasium/pull/143)
+* @dependabot[bot] made their first contribution in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/149](https://github.com/Farama-Foundation/MO-Gymnasium/pull/149)
+* @teddytennant made their first contribution in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/142](https://github.com/Farama-Foundation/MO-Gymnasium/pull/142)
+* @AsadJeewa made their first contribution in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/153](https://github.com/Farama-Foundation/MO-Gymnasium/pull/153)
+* @DenisDrobyshev made their first contribution in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/151](https://github.com/Farama-Foundation/MO-Gymnasium/pull/151)
+* @jyotirmaypaliwal made their first contribution in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/162](https://github.com/Farama-Foundation/MO-Gymnasium/pull/162)
+* @antonsoo made their first contribution in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/164](https://github.com/Farama-Foundation/MO-Gymnasium/pull/164)
+* @mottopanikeiku made their first contribution in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/166](https://github.com/Farama-Foundation/MO-Gymnasium/pull/166)
+* @Sonica-B made their first contribution in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/175](https://github.com/Farama-Foundation/MO-Gymnasium/pull/175)
+* @rahulkhandur made their first contribution in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/160](https://github.com/Farama-Foundation/MO-Gymnasium/pull/160)
 
-## v1.3.1: MO-Gymnasium 1.3.1 Release: Doc fixes
+**Full Changelog**: [https://github.com/Farama-Foundation/MO-Gymnasium/compare/v-1.3.2…v1.3.3](https://github.com/Farama-Foundation/MO-Gymnasium/compare/v-1.3.2...v1.3.3)
 
-*Released on 2024-10-28 - [GitHub](https://github.com/Farama-Foundation/MO-Gymnasium/releases/tag/v1.3.1) - [PyPI](https://pypi.org/project/mo-gymnasium/v1.3.1/)*
+## -1.3.2: MO-Gymnasium 1.3.2 Release: Numpy 2.0, MOAyncVectorEnv, and more
 
-<p>Doc fixes</p>
-<p><strong>Full Changelog</strong>: <a class="commit-link" href="https://github.com/Farama-Foundation/MO-Gymnasium/compare/v1.3.0...v1.3.1"><tt>v1.3.0...v1.3.1</tt></a></p>
+*Released on 2026-02-11 - [GitHub](https://github.com/Farama-Foundation/MO-Gymnasium/releases/tag/v-1.3.2) - [PyPI](https://pypi.org/project/mo-gymnasium/-1.3.2/)*
 
-## v1.3.0: MO-Gymnasium 1.3.0 Release: New Mujoco v5 Environments
+### What’s Changed
 
-*Released on 2024-10-28 - [GitHub](https://github.com/Farama-Foundation/MO-Gymnasium/releases/tag/v1.3.0) - [PyPI](https://pypi.org/project/mo-gymnasium/v1.3.0/)*
+* Deep sea treasure We have found that there is an error in the \_is_valid_state of the environment. by @Daiki04 in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/112](https://github.com/Farama-Foundation/MO-Gymnasium/pull/112)
+* Bugfix Four Room rendering by @Johnathan-L-Gross in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/113](https://github.com/Farama-Foundation/MO-Gymnasium/pull/113)
+* Remove python 3.8 by @ffelten in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/118](https://github.com/Farama-Foundation/MO-Gymnasium/pull/118)
+* Update pre-commit hooks by @ffelten in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/117](https://github.com/Farama-Foundation/MO-Gymnasium/pull/117)
+* Add MOAsyncVectorEnv wrapper by @JaydenTeoh in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/115](https://github.com/Farama-Foundation/MO-Gymnasium/pull/115)
+* Support Numpy 2.0 and Bump Python Version by @LucasAlegre in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/120](https://github.com/Farama-Foundation/MO-Gymnasium/pull/120)
+* Change Python version in build-docs-dev.yml by @LucasAlegre in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/121](https://github.com/Farama-Foundation/MO-Gymnasium/pull/121)
 
-<p>This release adds the new Mujoco v5 environments:</p>
-<ul>
-<li>mo-ant-v5</li>
-<li>mo-ant-2obj-v5</li>
-<li>mo-hopper-v5</li>
-<li>mo-hopper-2obj-v5</li>
-<li>mo-walker2d-v5</li>
-<li>mo-halfcheetah-v5</li>
-<li>mo-humanoid-v5</li>
-<li>mo-swimmer-v5</li>
-</ul>
-<h2>What's Changed</h2>
-<ul>
-<li>Add Mujoco v5 environments by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/LucasAlegre/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/LucasAlegre">@LucasAlegre</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2141240227" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/85" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/85/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/85">#85</a></li>
-<li>Add Python 3.12 support by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/ffelten/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/ffelten">@ffelten</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2610980341" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/108" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/108/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/108">#108</a></li>
-<li>Remove pymoo dep by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/ffelten/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/ffelten">@ffelten</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2611036456" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/109" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/109/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/109">#109</a></li>
-</ul>
-<p><strong>Full Changelog</strong>: <a class="commit-link" href="https://github.com/Farama-Foundation/MO-Gymnasium/compare/v1.2.0...v1.3.0"><tt>v1.2.0...v1.3.0</tt></a></p>
+### New Contributors
 
-## v1.2.0: MO-Gymnasium 1.2.0 Release: Update Gymnasium to v1.0.0, New Mountaincar Environments, Documentation and Test Improvements, and more
+* @Daiki04 made their first contribution in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/112](https://github.com/Farama-Foundation/MO-Gymnasium/pull/112)
+* @Johnathan-L-Gross made their first contribution in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/113](https://github.com/Farama-Foundation/MO-Gymnasium/pull/113)
+* @JaydenTeoh made their first contribution in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/115](https://github.com/Farama-Foundation/MO-Gymnasium/pull/115)
 
-*Released on 2024-10-16 - [GitHub](https://github.com/Farama-Foundation/MO-Gymnasium/releases/tag/v1.2.0) - [PyPI](https://pypi.org/project/mo-gymnasium/v1.2.0/)*
+**Full Changelog**: [https://github.com/Farama-Foundation/MO-Gymnasium/compare/v1.3.1…v-1.3.2](https://github.com/Farama-Foundation/MO-Gymnasium/compare/v1.3.1...v-1.3.2)
 
-<h2>Breaking Changes</h2>
-<ul>
-<li>Similar to Gymnasium v1.0, <code>VecEnv</code>s now differ from normal <code>Env</code>s. The associated wrappers also differ. See <a href="https://gymnasium.farama.org/gymnasium_release_notes/#release-v1-0-0" rel="nofollow">Gymnasium 1.0.0 release notes</a>.</li>
-<li>Wrappers have been moved to their <code>wrappers</code> subpackage, e.g., <code>from mo_gymnasium import MORecordEpisodeStatistics</code> -&gt; <code>from mo_gymnasium.wrappers import MORecordEpisodeStatistics</code>. Vector wrappers can be found under <code>mo-gymnasium.wrappers.vector</code>. See the <a href="https://github.com/Farama-Foundation/MO-Gymnasium/tree/main/tests"><code>tests/</code></a> folder or our <a href="https://mo-gymnasium.farama.org/main/wrappers/vector_wrappers/" rel="nofollow">documentation</a> for example usage.</li>
-</ul>
-<h2>Environments</h2>
-<ul>
-<li>Update Gymnasium to v1.0.0 by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/LucasAlegre/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/LucasAlegre">@LucasAlegre</a> &amp; <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/ffelten/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/ffelten">@ffelten</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2309364657" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/95" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/95/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/95">#95</a></li>
-<li>Add Gymnasium performance improvement to Lunar Lander by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/pseudo-rnd-thoughts/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/pseudo-rnd-thoughts">@pseudo-rnd-thoughts</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2186242648" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/89" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/89/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/89">#89</a></li>
-<li>Update Lunar lander step to match performance with Gymnasium by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/pseudo-rnd-thoughts/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/pseudo-rnd-thoughts">@pseudo-rnd-thoughts</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2186532635" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/91" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/91/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/91">#91</a></li>
-<li>Adding three different mo-mountain-car environments by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/pranavg23/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/pranavg23">@pranavg23</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2404903261" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/97" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/97/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/97">#97</a></li>
-<li><code>Lunar-Lander</code> is now v3 in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2309364657" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/95" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/95/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/95">#95</a></li>
-</ul>
-<h2>Documentation and Tests</h2>
-<ul>
-<li>Add pydoc on how to map the multi-objective reward to the original gymnasium reward by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/LucasAlegre/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/LucasAlegre">@LucasAlegre</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2187137500" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/92" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/92/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/92">#92</a></li>
-<li>Documentation of new Mountain Car environments by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/pranavg23/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/pranavg23">@pranavg23</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2482622950" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/101" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/101/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/101">#101</a></li>
-<li>Add test that Gymnasium and MO-Gymnasium envs match by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/pseudo-rnd-thoughts/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/pseudo-rnd-thoughts">@pseudo-rnd-thoughts</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2186270304" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/90" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/90/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/90">#90</a></li>
-<li>Add forgotten envs to doc by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/ffelten/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/ffelten">@ffelten</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2249980106" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/94" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/94/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/94">#94</a></li>
-<li>Add py.typed to allow mypy type checking by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/sebimarkgraf/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/sebimarkgraf">@sebimarkgraf</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2591142803" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/107" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/107/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/107">#107</a></li>
-</ul>
-<h2>Bug Fixes</h2>
-<ul>
-<li>breakable-bottles observation space correction by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/scott-j-johnson/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/scott-j-johnson">@scott-j-johnson</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2239120665" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/93" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/93/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/93">#93</a></li>
-<li>Fix fishwood's inconsistent observation dimension by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/timondesch/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/timondesch">@timondesch</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2511267993" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/103" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/103/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/103">#103</a></li>
-<li>Fix Docs Generation by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/LucasAlegre/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/LucasAlegre">@LucasAlegre</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2589735336" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/106" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/106/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/106">#106</a></li>
-<li>
-<ul>
-<li>(Issue <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2438950351" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/99" data-hovercard-type="issue" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/issues/99/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/issues/99">#99</a>) Fix disc_episode_returns off-by-one error by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Katze2664/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Katze2664">@Katze2664</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2438955123" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/100" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/100/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/100">#100</a></li>
-</ul>
-</li>
-<li>Bump deprecated action by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/ffelten/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/ffelten">@ffelten</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2555885086" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/105" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/105/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/105">#105</a></li>
-</ul>
-<h2>New Contributors</h2>
-<ul>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/scott-j-johnson/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/scott-j-johnson">@scott-j-johnson</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2239120665" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/93" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/93/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/93">#93</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/pranavg23/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/pranavg23">@pranavg23</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2404903261" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/97" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/97/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/97">#97</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Katze2664/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Katze2664">@Katze2664</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2438955123" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/100" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/100/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/100">#100</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/timondesch/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/timondesch">@timondesch</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2511267993" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/103" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/103/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/103">#103</a></li>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/sebimarkgraf/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/sebimarkgraf">@sebimarkgraf</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2591142803" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/107" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/107/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/107">#107</a></li>
-</ul>
-<p><strong>Full Changelog</strong>: <a class="commit-link" href="https://github.com/Farama-Foundation/MO-Gymnasium/compare/v1.1.0...v1.2.0"><tt>v1.1.0...v1.2.0</tt></a></p>
+## MO-Gymnasium 1.3.1 Release: Doc fixes
 
-## v1.1.0: MO-Gymnasium 1.1.0 Release: New MuJoCo environments, Mirrored Deep Sea Treasure, Fruit Tree rendering, and more
+*Released on 2024-10-28 - [GitHub](https://github.com/Farama-Foundation/MO-Gymnasium/releases/tag/v1.3.1) - [PyPI](https://pypi.org/project/mo-gymnasium/1.3.1/)*
 
-*Released on 2024-03-11 - [GitHub](https://github.com/Farama-Foundation/MO-Gymnasium/releases/tag/v1.1.0) - [PyPI](https://pypi.org/project/mo-gymnasium/v1.1.0/)*
+Doc fixes
 
-<h2>Environments</h2>
-<ul>
-<li>Add new MuJoCo environments by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/LucasAlegre/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/LucasAlegre">@LucasAlegre</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2150077449" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/87" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/87/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/87">#87</a></li>
-<li>Add mirror DST env by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/ffelten/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/ffelten">@ffelten</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2082243137" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/79" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/79/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/79">#79</a></li>
-</ul>
-<h2>Other improvements and utils</h2>
-<ul>
-<li>Use .unwrapped to access reward_space by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/LucasAlegre/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/LucasAlegre">@LucasAlegre</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1916486602" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/77" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/77/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/77">#77</a></li>
-<li>Add rendering for fruit_tree env by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/tomekster/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/tomekster">@tomekster</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2089189177" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/81" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/81/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/81">#81</a></li>
-</ul>
-<h2>Documentation</h2>
-<ul>
-<li>Group environments by type in docs by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/LucasAlegre/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/LucasAlegre">@LucasAlegre</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2139264976" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/83" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/83/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/83">#83</a></li>
-<li>Add mirrored DST to docs by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/ffelten/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/ffelten">@ffelten</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2083396862" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/80" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/80/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/80">#80</a></li>
-<li>Update citations by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/LucasAlegre/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/LucasAlegre">@LucasAlegre</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2143031535" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/86" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/86/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/86">#86</a></li>
-</ul>
-<h2>Bug fixes</h2>
-<ul>
-<li>unpin mujoco by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/Kallinteris-Andreas/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/Kallinteris-Andreas">@Kallinteris-Andreas</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="2139954771" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/84" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/84/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/84">#84</a></li>
-</ul>
-<p><strong>Full Changelog</strong>: <a class="commit-link" href="https://github.com/Farama-Foundation/MO-Gymnasium/compare/v1.0.1...v1.1.0"><tt>v1.0.1...v1.1.0</tt></a></p>
+**Full Changelog**: [https://github.com/Farama-Foundation/MO-Gymnasium/compare/v1.3.0…v1.3.1](https://github.com/Farama-Foundation/MO-Gymnasium/compare/v1.3.0...v1.3.1)
 
-## v1.0.1: MO-Gymnasium 1.0.1 Release: Support Gymnasium 0.29, breakable-bottles pygame render, and more
+## MO-Gymnasium 1.3.0 Release: New Mujoco v5 Environments
 
-*Released on 2023-08-24 - [GitHub](https://github.com/Farama-Foundation/MO-Gymnasium/releases/tag/v1.0.1) - [PyPI](https://pypi.org/project/mo-gymnasium/v1.0.1/)*
+*Released on 2024-10-28 - [GitHub](https://github.com/Farama-Foundation/MO-Gymnasium/releases/tag/v1.3.0) - [PyPI](https://pypi.org/project/mo-gymnasium/1.3.0/)*
 
-<h2>Environments</h2>
-<ul>
-<li>Add pygame render to breakable-bottles by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/LucasAlegre/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/LucasAlegre">@LucasAlegre</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1848890637" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/75" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/75/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/75">#75</a></li>
-</ul>
-<h2>Wrapper</h2>
-<ul>
-<li>Add MOMaxAndSkipObservation Wrapper by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/LucasAlegre/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/LucasAlegre">@LucasAlegre</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1865796417" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/76" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/76/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/76">#76</a></li>
-</ul>
-<h2>Other improvements and utils</h2>
-<ul>
-<li>Modify LinearReward to return reward weights as part of info_dict by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/ianleongudri/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/ianleongudri">@ianleongudri</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1757550104" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/69" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/69/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/69">#69</a></li>
-<li>Add warning for order of wrapping in the MORecordEpisodeStatistics Wrapper by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/ffelten/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/ffelten">@ffelten</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1767247871" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/70" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/70/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/70">#70</a></li>
-<li>Support Gymnasium 0.29 by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/LucasAlegre/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/LucasAlegre">@LucasAlegre</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1814510001" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/73" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/73/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/73">#73</a></li>
-</ul>
-<h2>Documentation</h2>
-<ul>
-<li>Add tuto for custom env creation by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/ffelten/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/ffelten">@ffelten</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1782060887" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/72" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/72/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/72">#72</a></li>
-</ul>
-<h2>Bug fixes</h2>
-<ul>
-<li>Fix test worker by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/ffelten/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/ffelten">@ffelten</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1756673430" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/67" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/67/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/67">#67</a></li>
-<li>Fix PF and CCS computation of minecart-deterministic-v0 by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/LucasAlegre/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/LucasAlegre">@LucasAlegre</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1820772914" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/74" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/74/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/74">#74</a></li>
-</ul>
-<p><strong>Full Changelog</strong>: <a class="commit-link" href="https://github.com/Farama-Foundation/MO-Gymnasium/compare/v1.0.0...v1.0.1"><tt>v1.0.0...v1.0.1</tt></a></p>
+This release adds the new Mujoco v5 environments:
 
-## v1.0.0: MO-Gymnasium becomes mature
+- mo-ant-v5
+- mo-ant-2obj-v5
+- mo-hopper-v5
+- mo-hopper-2obj-v5
+- mo-walker2d-v5
+- mo-halfcheetah-v5
+- mo-humanoid-v5
+- mo-swimmer-v5
 
-*Released on 2023-06-12 - [GitHub](https://github.com/Farama-Foundation/MO-Gymnasium/releases/tag/v1.0.0) - [PyPI](https://pypi.org/project/mo-gymnasium/v1.0.0/)*
+### What’s Changed
 
-<h1>MO-Gymnasium 1.0.0 Release Notes</h1>
-<p>We are thrilled to introduce the mature release of <a href="https://mo-gymnasium.farama.org/" rel="nofollow">MO-Gymnasium</a>, a standardized API and collection of environments designed for Multi-Objective Reinforcement Learning (MORL).</p>
-<p>MORL expands the capabilities of RL to scenarios where agents need to optimize multiple objectives, which may potentially conflict with each other. Each objective is represented by a distinct reward function. In this context, the agent learns to make trade-offs between these objectives based on a reward vector received after each step. For instance, in the well-known Mujoco halfcheetah environment, reward components are combined linearly using predefined weights as shown in the following code snippet from <a href="https://github.com/Farama-Foundation/Gymnasium/blob/main/gymnasium/envs/mujoco/half_cheetah_v4.py#LL201C9-L206C44">Gymnasium</a>:</p>
-<div class="highlight highlight-source-python notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="ctrl_cost = self.control_cost(action)
-forward_reward = self._forward_reward_weight \* x_velocity
-reward = forward_reward - ctrl_cost"><pre><span class="pl-s1">ctrl_cost</span> <span class="pl-c1">=</span> <span class="pl-s1">self</span>.<span class="pl-c1">control_cost</span>(<span class="pl-s1">action</span>)
-<span class="pl-s1">forward_reward</span> <span class="pl-c1">=</span> <span class="pl-s1">self</span>.<span class="pl-c1">_forward_reward_weight</span> <span class="pl-c1">\*</span> <span class="pl-s1">x_velocity</span>
-<span class="pl-s1">reward</span> <span class="pl-c1">=</span> <span class="pl-s1">forward_reward</span> <span class="pl-c1">-</span> <span class="pl-s1">ctrl_cost</span></pre></div>
-<p>With MORL, users have the flexibility to determine the compromises they desire based on their preferences for each objective. Consequently, the environments in MO-Gymnasium do not have predefined weights. Thus, MO-Gymnasium extends the capabilities of <a href="https://gymnasium.farama.org/" rel="nofollow">Gymnasium</a> to the multi-objective setting, where the agents receives a vectorial reward.</p>
-<p>For example, here is an illustration of the multiple policies learned by an MORL agent for the <code>mo-halfcheetah</code> domain, balancing between saving battery and speed:</p>
-<a target="_blank" rel="noopener noreferrer" href="https://github.com/user-attachments/assets/10796cae-6f84-4690-8e17-d23f792c32c2"><img src="https://github.com/user-attachments/assets/10796cae-6f84-4690-8e17-d23f792c32c2" width="400" content-type-secured-asset="image/gif" style="max-width: 100%;"></a> 
-<p>This release marks the first mature version of MO-Gymnasium within Farama, indicating that the API is stable, and we have achieved a high level of quality in this library.</p>
-<h2>API</h2>
-<div class="highlight highlight-source-python notranslate position-relative overflow-auto" data-snippet-clipboard-copy-content="import gymnasium as gym
+* Add Mujoco v5 environments by @LucasAlegre in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/85](https://github.com/Farama-Foundation/MO-Gymnasium/pull/85)
+* Add Python 3.12 support by @ffelten in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/108](https://github.com/Farama-Foundation/MO-Gymnasium/pull/108)
+* Remove pymoo dep by @ffelten in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/109](https://github.com/Farama-Foundation/MO-Gymnasium/pull/109)
+
+**Full Changelog**: [https://github.com/Farama-Foundation/MO-Gymnasium/compare/v1.2.0…v1.3.0](https://github.com/Farama-Foundation/MO-Gymnasium/compare/v1.2.0...v1.3.0)
+
+## MO-Gymnasium 1.2.0 Release: Update Gymnasium to v1.0.0, New Mountaincar Environments, Documentation and Test Improvements, and more
+
+*Released on 2024-10-16 - [GitHub](https://github.com/Farama-Foundation/MO-Gymnasium/releases/tag/v1.2.0) - [PyPI](https://pypi.org/project/mo-gymnasium/1.2.0/)*
+
+### Breaking Changes
+
+* Similar to Gymnasium v1.0, `VecEnv`s now differ from normal `Env`s. The associated wrappers also differ. See [Gymnasium 1.0.0 release notes](https://gymnasium.farama.org/gymnasium_release_notes/#release-v1-0-0).
+* Wrappers have been moved to their `wrappers` subpackage, e.g., `from mo_gymnasium import MORecordEpisodeStatistics` -> `from mo_gymnasium.wrappers import MORecordEpisodeStatistics`. Vector wrappers can be found under `mo-gymnasium.wrappers.vector`. See the [`tests/`](https://github.com/Farama-Foundation/MO-Gymnasium/tree/main/tests) folder or our [documentation](https://mo-gymnasium.farama.org/main/wrappers/vector_wrappers/) for example usage.
+
+### Environments
+
+* Update Gymnasium to v1.0.0 by @LucasAlegre & @ffelten in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/95](https://github.com/Farama-Foundation/MO-Gymnasium/pull/95)
+* Add Gymnasium performance improvement to Lunar Lander by @pseudo-rnd-thoughts in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/89](https://github.com/Farama-Foundation/MO-Gymnasium/pull/89)
+* Update Lunar lander step to match performance with Gymnasium by @pseudo-rnd-thoughts in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/91](https://github.com/Farama-Foundation/MO-Gymnasium/pull/91)
+* Adding three different mo-mountain-car environments by @pranavg23 in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/97](https://github.com/Farama-Foundation/MO-Gymnasium/pull/97)
+* `Lunar-Lander` is now v3 in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/95](https://github.com/Farama-Foundation/MO-Gymnasium/pull/95)
+
+### Documentation and Tests
+
+* Add pydoc on how to map the multi-objective reward to the original gymnasium reward by @LucasAlegre in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/92](https://github.com/Farama-Foundation/MO-Gymnasium/pull/92)
+* Documentation of new Mountain Car environments by @pranavg23 in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/101](https://github.com/Farama-Foundation/MO-Gymnasium/pull/101)
+* Add test that Gymnasium and MO-Gymnasium envs match by @pseudo-rnd-thoughts in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/90](https://github.com/Farama-Foundation/MO-Gymnasium/pull/90)
+* Add forgotten envs to doc by @ffelten in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/94](https://github.com/Farama-Foundation/MO-Gymnasium/pull/94)
+* Add py.typed to allow mypy type checking by @sebimarkgraf in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/107](https://github.com/Farama-Foundation/MO-Gymnasium/pull/107)
+
+### Bug Fixes
+
+* breakable-bottles observation space correction by @scott-j-johnson in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/93](https://github.com/Farama-Foundation/MO-Gymnasium/pull/93)
+* Fix fishwood’s inconsistent observation dimension by @timondesch in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/103](https://github.com/Farama-Foundation/MO-Gymnasium/pull/103)
+* Fix Docs Generation by @LucasAlegre in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/106](https://github.com/Farama-Foundation/MO-Gymnasium/pull/106)
+* * (Issue #99) Fix disc_episode_returns off-by-one error by @Katze2664 in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/100](https://github.com/Farama-Foundation/MO-Gymnasium/pull/100)
+* Bump deprecated action by @ffelten in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/105](https://github.com/Farama-Foundation/MO-Gymnasium/pull/105)
+
+### New Contributors
+
+* @scott-j-johnson made their first contribution in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/93](https://github.com/Farama-Foundation/MO-Gymnasium/pull/93)
+* @pranavg23 made their first contribution in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/97](https://github.com/Farama-Foundation/MO-Gymnasium/pull/97)
+* @Katze2664 made their first contribution in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/100](https://github.com/Farama-Foundation/MO-Gymnasium/pull/100)
+* @timondesch made their first contribution in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/103](https://github.com/Farama-Foundation/MO-Gymnasium/pull/103)
+* @sebimarkgraf made their first contribution in #107
+
+**Full Changelog**: [https://github.com/Farama-Foundation/MO-Gymnasium/compare/v1.1.0…v1.2.0](https://github.com/Farama-Foundation/MO-Gymnasium/compare/v1.1.0...v1.2.0)
+
+## MO-Gymnasium 1.1.0 Release: New MuJoCo environments, Mirrored Deep Sea Treasure, Fruit Tree rendering, and more
+
+*Released on 2024-03-11 - [GitHub](https://github.com/Farama-Foundation/MO-Gymnasium/releases/tag/v1.1.0) - [PyPI](https://pypi.org/project/mo-gymnasium/1.1.0/)*
+
+### Environments
+
+* Add new MuJoCo environments by @LucasAlegre in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/87](https://github.com/Farama-Foundation/MO-Gymnasium/pull/87)
+* Add mirror DST env by @ffelten in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/79](https://github.com/Farama-Foundation/MO-Gymnasium/pull/79)
+
+### Other improvements and utils
+
+* Use .unwrapped to access reward_space by @LucasAlegre in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/77](https://github.com/Farama-Foundation/MO-Gymnasium/pull/77)
+* Add rendering for fruit_tree env by @tomekster in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/81](https://github.com/Farama-Foundation/MO-Gymnasium/pull/81)
+
+### Documentation
+
+* Group environments by type in docs by @LucasAlegre in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/83](https://github.com/Farama-Foundation/MO-Gymnasium/pull/83)
+* Add mirrored DST to docs by @ffelten in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/80](https://github.com/Farama-Foundation/MO-Gymnasium/pull/80)
+* Update citations by @LucasAlegre in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/86](https://github.com/Farama-Foundation/MO-Gymnasium/pull/86)
+
+### Bug fixes
+
+* unpin mujoco by @Kallinteris-Andreas in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/84](https://github.com/Farama-Foundation/MO-Gymnasium/pull/84)
+
+**Full Changelog**: [https://github.com/Farama-Foundation/MO-Gymnasium/compare/v1.0.1…v1.1.0](https://github.com/Farama-Foundation/MO-Gymnasium/compare/v1.0.1...v1.1.0)
+
+## MO-Gymnasium 1.0.1 Release: Support Gymnasium 0.29, breakable-bottles pygame render, and more
+
+*Released on 2023-08-24 - [GitHub](https://github.com/Farama-Foundation/MO-Gymnasium/releases/tag/v1.0.1) - [PyPI](https://pypi.org/project/mo-gymnasium/1.0.1/)*
+
+### Environments
+
+* Add pygame render to breakable-bottles by @LucasAlegre in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/75](https://github.com/Farama-Foundation/MO-Gymnasium/pull/75)
+
+### Wrapper
+
+* Add MOMaxAndSkipObservation Wrapper by @LucasAlegre in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/76](https://github.com/Farama-Foundation/MO-Gymnasium/pull/76)
+
+### Other improvements and utils
+
+* Modify LinearReward to return reward weights as part of info_dict by @ianleongudri in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/69](https://github.com/Farama-Foundation/MO-Gymnasium/pull/69)
+* Add warning for order of wrapping in the MORecordEpisodeStatistics Wrapper by @ffelten in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/70](https://github.com/Farama-Foundation/MO-Gymnasium/pull/70)
+* Support Gymnasium 0.29 by @LucasAlegre in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/73](https://github.com/Farama-Foundation/MO-Gymnasium/pull/73)
+
+### Documentation
+
+* Add tuto for custom env creation by @ffelten in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/72](https://github.com/Farama-Foundation/MO-Gymnasium/pull/72)
+
+### Bug fixes
+
+* Fix test worker by @ffelten in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/67](https://github.com/Farama-Foundation/MO-Gymnasium/pull/67)
+* Fix PF and CCS computation of minecart-deterministic-v0 by @LucasAlegre in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/74](https://github.com/Farama-Foundation/MO-Gymnasium/pull/74)
+
+**Full Changelog**: [https://github.com/Farama-Foundation/MO-Gymnasium/compare/v1.0.0…v1.0.1](https://github.com/Farama-Foundation/MO-Gymnasium/compare/v1.0.0...v1.0.1)
+
+## 1.0.0: MO-Gymnasium becomes mature
+
+*Released on 2023-06-12 - [GitHub](https://github.com/Farama-Foundation/MO-Gymnasium/releases/tag/v1.0.0) - [PyPI](https://pypi.org/project/mo-gymnasium/1.0.0/)*
+
+### MO-Gymnasium 1.0.0 Release Notes
+
+We are thrilled to introduce the mature release of [MO-Gymnasium](https://mo-gymnasium.farama.org/), a standardized API and collection of environments designed for Multi-Objective Reinforcement Learning (MORL).
+
+MORL expands the capabilities of RL to scenarios where agents need to optimize multiple objectives, which may potentially conflict with each other. Each objective is represented by a distinct reward function. In this context, the agent learns to make trade-offs between these objectives based on a reward vector received after each step. For instance, in the well-known Mujoco halfcheetah environment, reward components are combined linearly using predefined weights as shown in the following code snippet from [Gymnasium](https://github.com/Farama-Foundation/Gymnasium/blob/main/gymnasium/envs/mujoco/half_cheetah_v4.py#LL201C9-L206C44):
+
+```default
+ctrl_cost = self.control_cost(action)
+forward_reward = self._forward_reward_weight * x_velocity
+reward = forward_reward - ctrl_cost
+```
+
+With MORL, users have the flexibility to determine the compromises they desire based on their preferences for each objective. Consequently, the environments in MO-Gymnasium do not have predefined weights. Thus, MO-Gymnasium extends the capabilities of [Gymnasium](https://gymnasium.farama.org/) to the multi-objective setting, where the agents receives a vectorial reward.
+
+For example, here is an illustration of the multiple policies learned by an MORL agent for the `mo-halfcheetah` domain, balancing between saving battery and speed:
+
+<img src="https://github.com/Farama-Foundation/MO-Gymnasium/assets/11799929/10796cae-6f84-4690-8e17-d23f792c32c2" width=400 /> 
+
+This release marks the first mature version of MO-Gymnasium within Farama, indicating that the API is stable, and we have achieved a high level of quality in this library.
+
+#### API
+
+```default
+import gymnasium as gym
 import mo_gymnasium as mo_gym
 import numpy as np
 
@@ -243,170 +250,164 @@ next_obs, vector_reward, terminated, truncated, info = env.step(your_agent.act(o
 
 # Optionally, you can scalarize the reward function with the LinearReward wrapper.
 # This allows to fall back to single objective RL
-env = mo_gym.LinearReward(env, weight=np.array([0.8, 0.2, 0.2]))"><pre><span class="pl-k">import</span> <span class="pl-s1">gymnasium</span> <span class="pl-k">as</span> <span class="pl-s1">gym</span>
-<span class="pl-k">import</span> <span class="pl-s1">mo_gymnasium</span> <span class="pl-k">as</span> <span class="pl-s1">mo_gym</span>
-<span class="pl-k">import</span> <span class="pl-s1">numpy</span> <span class="pl-k">as</span> <span class="pl-s1">np</span>
+env = mo_gym.LinearReward(env, weight=np.array([0.8, 0.2, 0.2]))
+```
 
-<span class="pl-c"># It follows the original Gymnasium API ...</span>
-<span class="pl-s1">env</span> <span class="pl-c1">=</span> <span class="pl-s1">mo_gym</span>.<span class="pl-c1">make</span>(<span class="pl-s">'minecart-v0'</span>)
+#### Environments
 
-<span class="pl-s1">obs</span>, <span class="pl-s1">info</span> <span class="pl-c1">=</span> <span class="pl-s1">env</span>.<span class="pl-c1">reset</span>()
-<span class="pl-c"># but vector_reward is a numpy array!</span>
-<span class="pl-s1">next_obs</span>, <span class="pl-s1">vector_reward</span>, <span class="pl-s1">terminated</span>, <span class="pl-s1">truncated</span>, <span class="pl-s1">info</span> <span class="pl-c1">=</span> <span class="pl-s1">env</span>.<span class="pl-c1">step</span>(<span class="pl-s1">your_agent</span>.<span class="pl-c1">act</span>(<span class="pl-s1">obs</span>))
+We support environments ranging from MORL literature to inherently multi-objective problems in the RL literature such as Mujoco. An exhaustive list of environments is available on our [documentation website](https://mo-gymnasium.farama.org/environments/all-environments/).
 
-<span class="pl-c"># Optionally, you can scalarize the reward function with the LinearReward wrapper.</span>
-<span class="pl-c"># This allows to fall back to single objective RL</span>
-<span class="pl-s1">env</span> <span class="pl-c1">=</span> <span class="pl-s1">mo_gym</span>.<span class="pl-c1">LinearReward</span>(<span class="pl-s1">env</span>, <span class="pl-s1">weight</span><span class="pl-c1">=</span><span class="pl-s1">np</span>.<span class="pl-c1">array</span>([<span class="pl-c1">0.8</span>, <span class="pl-c1">0.2</span>, <span class="pl-c1">0.2</span>]))</pre></div>
-<h2>Environments</h2>
-<p>We support environments ranging from MORL literature to inherently multi-objective problems in the RL literature such as Mujoco. An exhaustive list of environments is available on our <a href="https://mo-gymnasium.farama.org/environments/all-environments/" rel="nofollow">documentation website</a>.</p>
-<h2>Wrappers</h2>
-<p>Additionally, we provide a set of wrappers tailor made for MORL, such as <code>MONormalizeReward</code> which normalizes an element of the reward vector, or <code>LinearWrapper</code> which transforms the MOMDP into an MDP. See also our <a href="https://mo-gymnasium.farama.org/wrappers/wrappers/" rel="nofollow">documentation</a>.</p>
-<h2>New features and improvements</h2>
-<ul>
-<li>Bump <code>highway-env</code> version in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1630363763" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/50" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/50/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/50">#50</a></li>
-<li>Add <code>mo-lunar-lander-continuous-v2</code> and <code>mo-hopper-2d-v4</code> environments in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1633612872" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/51" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/51/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/51">#51</a></li>
-<li>Add normalized action option to <code>water-reservoir-v0</code> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1633867472" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/52" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/52/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/52">#52</a></li>
-<li>Accept zero-dimension numpy array as discrete action in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1643463784" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/55" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/55/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/55">#55</a></li>
-<li>Update pre-commit versions and fix small spelling mistake in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1643968854" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/56" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/56/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/56">#56</a></li>
-<li>Add method to compute known Pareto Front of fruit tree in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1647657177" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/57" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/57/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/57">#57</a></li>
-<li>Improve reward bounds on: Mario, minecart, mountain car, resource gathering, reacher in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1671212372" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/59" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/59/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/59">#59</a>, <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1680700481" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/60" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/60/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/60">#60</a>, <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1680760618" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/61" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/61/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/61">#61</a></li>
-<li>Add Python 3.11 support, drop Python 3.7 in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1742001832" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/65" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/65/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/65">#65</a></li>
-</ul>
-<h2>Bug fixes and documentation updates</h2>
-<ul>
-<li>Fix water-reservoir bug caused by numpy randint deprecation in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1638136787" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/53" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/53/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/53">#53</a></li>
-<li>Fix missing edit button in website in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1655449301" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/58" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/58/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/58">#58</a></li>
-<li>Fix reward space and add reward bound tests in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1680870335" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/62" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/62/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/62">#62</a></li>
-<li>Add MO-Gymnasium logo to docs in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1730674121" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/64" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/64/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/64">#64</a></li>
-</ul>
-<p><strong>Full Changelog</strong>: <a class="commit-link" href="https://github.com/Farama-Foundation/MO-Gymnasium/compare/v0.3.4...v1.0.0"><tt>v0.3.4...v1.0.0</tt></a></p>
+#### Wrappers
 
-## v0.3.4: MO-Gymnasium 0.3.4 Release: Known Pareto Front, improved renders and documentation
+Additionally, we provide a set of wrappers tailor made for MORL, such as `MONormalizeReward` which normalizes an element of the reward vector, or `LinearWrapper` which transforms the MOMDP into an MDP. See also our [documentation](https://mo-gymnasium.farama.org/wrappers/wrappers/).
 
-*Released on 2023-03-14 - [GitHub](https://github.com/Farama-Foundation/MO-Gymnasium/releases/tag/v0.3.4) - [PyPI](https://pypi.org/project/mo-gymnasium/v0.3.4/)*
+#### New features and improvements
 
-<h2>Changelogs</h2>
-<h3>Environments</h3>
-<ul>
-<li>Add new pixel art rendering for <code>deep-sea-treasure-v0</code>, <code>resource-gathering-v0</code> and <code>water-reservoir-v0</code> by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/LucasAlegre/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/LucasAlegre">@LucasAlegre</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1584260148" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/41" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/41/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/41">#41</a></li>
-<li>Add <code>pareto_front</code> function to get known optimal front in DST, Minecart and Resource Gathering by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/LucasAlegre/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/LucasAlegre">@LucasAlegre</a> and <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/ffelten/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/ffelten">@ffelten</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1603193551" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/45" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/45/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/45">#45</a>, <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1596541737" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/43" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/43/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/43">#43</a>;</li>
-<li>Add <code>deep-sea-treasure-concave-v0</code> by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/ffelten/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/ffelten">@ffelten</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1596541737" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/43" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/43/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/43">#43</a></li>
-</ul>
-<h3>Utils</h3>
-<ul>
-<li>Moved evaluation utils to <a href="https://github.com/LucasAlegre/morl-baselines">MORL-Baselines</a> by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/ffelten/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/ffelten">@ffelten</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1612951187" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/47" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/47/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/47">#47</a></li>
-</ul>
-<h3>Documentation</h3>
-<ul>
-<li>Improve documentation and README by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/LucasAlegre/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/LucasAlegre">@LucasAlegre</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1582918698" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/40" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/40/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/40">#40</a></li>
-<li>Create docs/README.md to link to a new CONTRIBUTING.md for docs by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mgoulao/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mgoulao">@mgoulao</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1590665381" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/42" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/42/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/42">#42</a></li>
-<li>Enable documentation versioning and release notes in website by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mgoulao/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mgoulao">@mgoulao</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1611133467" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/46" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/46/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/46">#46</a></li>
-</ul>
-<h2>New Contributors</h2>
-<ul>
-<li><a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/mgoulao/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/mgoulao">@mgoulao</a> made their first contribution in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1590665381" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/42" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/42/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/42">#42</a></li>
-</ul>
-<p><strong>Full Changelog</strong>: <a class="commit-link" href="https://github.com/Farama-Foundation/MO-Gymnasium/compare/v0.3.3...0.3.4"><tt>v0.3.3...0.3.4</tt></a></p>
+* Bump `highway-env` version in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/50](https://github.com/Farama-Foundation/MO-Gymnasium/pull/50)
+* Add `mo-lunar-lander-continuous-v2` and `mo-hopper-2d-v4` environments in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/51](https://github.com/Farama-Foundation/MO-Gymnasium/pull/51)
+* Add normalized action option to `water-reservoir-v0` in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/52](https://github.com/Farama-Foundation/MO-Gymnasium/pull/52)
+* Accept zero-dimension numpy array as discrete action in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/55](https://github.com/Farama-Foundation/MO-Gymnasium/pull/55)
+* Update pre-commit versions and fix small spelling mistake in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/56](https://github.com/Farama-Foundation/MO-Gymnasium/pull/56)
+* Add method to compute known Pareto Front of fruit tree in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/57](https://github.com/Farama-Foundation/MO-Gymnasium/pull/57)
+* Improve reward bounds on: Mario, minecart, mountain car, resource gathering, reacher in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/59](https://github.com/Farama-Foundation/MO-Gymnasium/pull/59), [https://github.com/Farama-Foundation/MO-Gymnasium/pull/60](https://github.com/Farama-Foundation/MO-Gymnasium/pull/60), [https://github.com/Farama-Foundation/MO-Gymnasium/pull/61](https://github.com/Farama-Foundation/MO-Gymnasium/pull/61)
+* Add Python 3.11 support, drop Python 3.7 in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/65](https://github.com/Farama-Foundation/MO-Gymnasium/pull/65)
 
-## v0.3.3: MO-Gymnasium 0.3.3 Release: Policy Evaluation bug fix, better documentation page
+#### Bug fixes and documentation updates
 
-*Released on 2023-02-13 - [GitHub](https://github.com/Farama-Foundation/MO-Gymnasium/releases/tag/v0.3.3) - [PyPI](https://pypi.org/project/mo-gymnasium/v0.3.3/)*
+* Fix water-reservoir bug caused by numpy randint deprecation in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/53](https://github.com/Farama-Foundation/MO-Gymnasium/pull/53)
+* Fix missing edit button in website in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/58](https://github.com/Farama-Foundation/MO-Gymnasium/pull/58)
+* Fix reward space and add reward bound tests in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/62](https://github.com/Farama-Foundation/MO-Gymnasium/pull/62)
+* Add MO-Gymnasium logo to docs in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/64](https://github.com/Farama-Foundation/MO-Gymnasium/pull/64)
 
-<h2>New improvements/features</h2>
-<ul>
-<li>Add EzPickle to all envs by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/ffelten/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/ffelten">@ffelten</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1574717321" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/34" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/34/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/34">#34</a></li>
-<li>Automatic generation of tests by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/LucasAlegre/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/LucasAlegre">@LucasAlegre</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1580857606" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/37" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/37/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/37">#37</a></li>
-</ul>
-<h2>Bugs fixed</h2>
-<ul>
-<li>Fix highway env observation conversion by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/LucasAlegre/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/LucasAlegre">@LucasAlegre</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1571606931" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/33" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/33/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/33">#33</a></li>
-<li>Fix bug in eval_mo which was passing None to all weight vectors</li>
-<li>Fix minecart and water-reservoir ObservationSpace dtype and bounds</li>
-</ul>
-<h2>Documentation</h2>
-<ul>
-<li>Improve documentation and readme by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/LucasAlegre/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/LucasAlegre">@LucasAlegre</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1577627592" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/35" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/35/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/35">#35</a></li>
-</ul>
-<p><strong>Full Changelog</strong>: <a class="commit-link" href="https://github.com/Farama-Foundation/MO-Gymnasium/compare/0.3.2...v0.3.3"><tt>0.3.2...v0.3.3</tt></a></p>
+**Full Changelog**: [https://github.com/Farama-Foundation/MO-Gymnasium/compare/v0.3.4…v1.0.0](https://github.com/Farama-Foundation/MO-Gymnasium/compare/v0.3.4...v1.0.0)
+
+## MO-Gymnasium 0.3.4 Release: Known Pareto Front, improved renders and documentation
+
+*Released on 2023-03-14 - [GitHub](https://github.com/Farama-Foundation/MO-Gymnasium/releases/tag/v0.3.4) - [PyPI](https://pypi.org/project/mo-gymnasium/0.3.4/)*
+
+### Changelogs
+
+#### Environments
+
+* Add new pixel art rendering for `deep-sea-treasure-v0`, `resource-gathering-v0` and `water-reservoir-v0` by @LucasAlegre in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/41](https://github.com/Farama-Foundation/MO-Gymnasium/pull/41)
+* Add `pareto_front` function to get known optimal front in DST, Minecart and Resource Gathering by @LucasAlegre and @ffelten in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/45](https://github.com/Farama-Foundation/MO-Gymnasium/pull/45), [https://github.com/Farama-Foundation/MO-Gymnasium/pull/43](https://github.com/Farama-Foundation/MO-Gymnasium/pull/43);
+* Add `deep-sea-treasure-concave-v0` by @ffelten in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/43](https://github.com/Farama-Foundation/MO-Gymnasium/pull/43)
+
+#### Utils
+
+* Moved evaluation utils to [MORL-Baselines](https://github.com/LucasAlegre/morl-baselines) by @ffelten in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/47](https://github.com/Farama-Foundation/MO-Gymnasium/pull/47)
+
+#### Documentation
+
+* Improve documentation and README by @LucasAlegre in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/40](https://github.com/Farama-Foundation/MO-Gymnasium/pull/40)
+* Create docs/README.md to link to a new CONTRIBUTING.md for docs by @mgoulao in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/42](https://github.com/Farama-Foundation/MO-Gymnasium/pull/42)
+* Enable documentation versioning and release notes in website by @mgoulao in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/46](https://github.com/Farama-Foundation/MO-Gymnasium/pull/46)
+
+### New Contributors
+
+* @mgoulao made their first contribution in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/42](https://github.com/Farama-Foundation/MO-Gymnasium/pull/42)
+
+**Full Changelog**: [https://github.com/Farama-Foundation/MO-Gymnasium/compare/v0.3.3…0.3.4](https://github.com/Farama-Foundation/MO-Gymnasium/compare/v0.3.3...0.3.4)
+
+## MO-Gymnasium 0.3.3 Release: Policy Evaluation bug fix, better documentation page
+
+*Released on 2023-02-13 - [GitHub](https://github.com/Farama-Foundation/MO-Gymnasium/releases/tag/v0.3.3) - [PyPI](https://pypi.org/project/mo-gymnasium/0.3.3/)*
+
+### New improvements/features
+
+* Add EzPickle to all envs by @ffelten in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/34](https://github.com/Farama-Foundation/MO-Gymnasium/pull/34)
+* Automatic generation of tests by @LucasAlegre in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/37](https://github.com/Farama-Foundation/MO-Gymnasium/pull/37)
+
+### Bugs fixed
+
+* Fix highway env observation conversion by @LucasAlegre in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/33](https://github.com/Farama-Foundation/MO-Gymnasium/pull/33)
+* Fix bug in eval_mo which was passing None to all weight vectors
+* Fix minecart and water-reservoir ObservationSpace dtype and bounds
+
+### Documentation
+
+* Improve documentation and readme by @LucasAlegre in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/35](https://github.com/Farama-Foundation/MO-Gymnasium/pull/35)
+
+**Full Changelog**: [https://github.com/Farama-Foundation/MO-Gymnasium/compare/0.3.2…v0.3.3](https://github.com/Farama-Foundation/MO-Gymnasium/compare/0.3.2...v0.3.3)
 
 ## MO-Gymnasium 0.3.2 Release: Bug fixes, improved webpage
 
 *Released on 2023-02-03 - [GitHub](https://github.com/Farama-Foundation/MO-Gymnasium/releases/tag/0.3.2) - [PyPI](https://pypi.org/project/mo-gymnasium/0.3.2/)*
 
-<h2>Bug fixes</h2>
-<ul>
-<li>Bump highway-env version, to fix rendering</li>
-<li>Add assets to the pypi release package</li>
-</ul>
-<h2>Documentation</h2>
-<ul>
-<li>Add gifs to the webpage</li>
-</ul>
-<p><strong>Full Changelog</strong>: <a class="commit-link" href="https://github.com/Farama-Foundation/MO-Gymnasium/compare/0.3.1...0.3.2"><tt>0.3.1...0.3.2</tt></a></p>
+### Bug fixes
+
+* Bump highway-env version, to fix rendering
+* Add assets to the pypi release package
+
+### Documentation
+
+* Add gifs to the webpage
+
+**Full Changelog**: [https://github.com/Farama-Foundation/MO-Gymnasium/compare/0.3.1…0.3.2](https://github.com/Farama-Foundation/MO-Gymnasium/compare/0.3.1...0.3.2)
 
 ## MO-Gymnasium 0.3.1 Release: Improved documentation and MuJoco MO-Reacher environment
 
 *Released on 2023-02-02 - [GitHub](https://github.com/Farama-Foundation/MO-Gymnasium/releases/tag/0.3.1) - [PyPI](https://pypi.org/project/mo-gymnasium/0.3.1/)*
 
-<p>This minor release adds "mo-reacher-v4", a MuJoco version of the Reacher environment, fixes a bug in Lunar Lander and improves the library documentation.</p>
-<h2>Environments</h2>
-<ul>
-<li>Add mo-reacher-v4 by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/LucasAlegre/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/LucasAlegre">@LucasAlegre</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1558161039" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/25" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/25/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/25">#25</a></li>
-</ul>
-<h2>Documentation</h2>
-<ul>
-<li>Use readme info directly in website by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/ffelten/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/ffelten">@ffelten</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1558271897" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/26" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/26/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/26">#26</a></li>
-<li>Add pydoc to all environments by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/LucasAlegre/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/LucasAlegre">@LucasAlegre</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1566065705" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/31" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/31/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/31">#31</a></li>
-</ul>
-<h2>Bug Fixes</h2>
-<ul>
-<li>Hotfix lunar lander by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/ffelten/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/ffelten">@ffelten</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1562093281" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/27" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/27/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/27">#27</a></li>
-<li>MORecordEpisodeStatistics return scalars when not VecEnv by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/ffelten/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/ffelten">@ffelten</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1565650606" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/30" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/30/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/30">#30</a></li>
-</ul>
-<p><strong>Full Changelog</strong>: <a class="commit-link" href="https://github.com/Farama-Foundation/MO-Gymnasium/compare/0.3.0...0.3.1"><tt>0.3.0...0.3.1</tt></a></p>
+This minor release adds “mo-reacher-v4”, a MuJoco version of the Reacher environment, fixes a bug in Lunar Lander and improves the library documentation.
+
+### Environments
+
+* Add mo-reacher-v4 by @LucasAlegre in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/25](https://github.com/Farama-Foundation/MO-Gymnasium/pull/25)
+
+### Documentation
+
+* Use readme info directly in website by @ffelten in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/26](https://github.com/Farama-Foundation/MO-Gymnasium/pull/26)
+* Add pydoc to all environments by @LucasAlegre in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/31](https://github.com/Farama-Foundation/MO-Gymnasium/pull/31)
+
+### Bug Fixes
+
+* Hotfix lunar lander by @ffelten in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/27](https://github.com/Farama-Foundation/MO-Gymnasium/pull/27)
+* MORecordEpisodeStatistics return scalars when not VecEnv by @ffelten in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/30](https://github.com/Farama-Foundation/MO-Gymnasium/pull/30)
+
+**Full Changelog**: [https://github.com/Farama-Foundation/MO-Gymnasium/compare/0.3.0…0.3.1](https://github.com/Farama-Foundation/MO-Gymnasium/compare/0.3.0...0.3.1)
 
 ## MO-Gymnasium 0.3.0 Release: Migrate to Gymnasium
 
 *Released on 2023-01-23 - [GitHub](https://github.com/Farama-Foundation/MO-Gymnasium/releases/tag/0.3.0) - [PyPI](https://pypi.org/project/mo-gymnasium/0.3.0/)*
 
-<p>This release marks our first release as part of the <a href="https://farama.org/" rel="nofollow">Farama Foundation</a>. Benefitting the Farama structure,  this library should reach a higher level of quality and more integration with the tools from the RL community.</p>
-<h2>Breaking changes</h2>
-<ul>
-<li>The package has been renamed MO-Gymnasium (it was previously called MO-Gym). We now also rely on Gymnasium instead of Gym, see the by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/LucasAlegre/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/LucasAlegre">@LucasAlegre</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1449645559" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/16" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/16/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/16">#16</a></li>
-<li>Environments are now under the <code>envs</code> package, was previously accessible from root e.g.<code>mo_gymnasium.deep_sea_treasure</code> -&gt; <code>mo_gymnasium.envs.deep_sea_treasure</code>.</li>
-</ul>
-<h2>Environments</h2>
-<ul>
-<li>Add mo-lunar-lander-v2 by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/LucasAlegre/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/LucasAlegre">@LucasAlegre</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1492632864" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/18" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/18/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/18">#18</a></li>
-</ul>
-<h2>Quality of life</h2>
-<ul>
-<li>CI setup  by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/ffelten/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/ffelten">@ffelten</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1536086257" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/19" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/19/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/19">#19</a></li>
-<li>Init documentation website by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/ffelten/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/ffelten">@ffelten</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1536402576" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/20" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/20/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/20">#20</a></li>
-</ul>
-<h2>Community</h2>
-<ul>
-<li>Add Farama Code Of Conduct by <a class="user-mention notranslate" data-hovercard-type="user" data-hovercard-url="/users/ffelten/hovercard" data-octo-click="hovercard-link-click" data-octo-dimensions="link_type:self" href="https://github.com/ffelten">@ffelten</a> in <a class="issue-link js-issue-link" data-error-text="Failed to load title" data-id="1549085432" data-permission-text="Title is private" data-url="https://github.com/Farama-Foundation/MO-Gymnasium/issues/21" data-hovercard-type="pull_request" data-hovercard-url="/Farama-Foundation/MO-Gymnasium/pull/21/hovercard" href="https://github.com/Farama-Foundation/MO-Gymnasium/pull/21">#21</a></li>
-</ul>
-<p><strong>Full Changelog</strong>: <a class="commit-link" href="https://github.com/Farama-Foundation/MO-Gymnasium/compare/0.2.1...0.3.0"><tt>0.2.1...0.3.0</tt></a></p>
+This release marks our first release as part of the [Farama Foundation](https://farama.org/). Benefitting the Farama structure,  this library should reach a higher level of quality and more integration with the tools from the RL community.
+
+### Breaking changes
+
+* The package has been renamed MO-Gymnasium (it was previously called MO-Gym). We now also rely on Gymnasium instead of Gym, see the by @LucasAlegre in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/16](https://github.com/Farama-Foundation/MO-Gymnasium/pull/16)
+* Environments are now under the `envs` package, was previously accessible from root e.g.`mo_gymnasium.deep_sea_treasure` -> `mo_gymnasium.envs.deep_sea_treasure`.
+
+### Environments
+
+* Add mo-lunar-lander-v2 by @LucasAlegre in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/18](https://github.com/Farama-Foundation/MO-Gymnasium/pull/18)
+
+### Quality of life
+
+* CI setup  by @ffelten in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/19](https://github.com/Farama-Foundation/MO-Gymnasium/pull/19)
+* Init documentation website by @ffelten in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/20](https://github.com/Farama-Foundation/MO-Gymnasium/pull/20)
+
+### Community
+
+* Add Farama Code Of Conduct by @ffelten in [https://github.com/Farama-Foundation/MO-Gymnasium/pull/21](https://github.com/Farama-Foundation/MO-Gymnasium/pull/21)
+
+**Full Changelog**: [https://github.com/Farama-Foundation/MO-Gymnasium/compare/0.2.1…0.3.0](https://github.com/Farama-Foundation/MO-Gymnasium/compare/0.2.1...0.3.0)
 
 ## 0.2.1
 
 *Released on 2022-12-09 - [GitHub](https://github.com/Farama-Foundation/MO-Gymnasium/releases/tag/0.2.1) - [PyPI](https://pypi.org/project/mo-gymnasium/0.2.1/)*
 
-<ul>
-<li>5 new environments: <code>fishwood-v0</code> (ESR), <code>mo-MountainCarContinuous-v0</code>, <code>water-reservoir-v0</code>, <code>mo-highway-v0</code> and <code>mo-highway-fast-v0</code>;</li>
-<li>Revamped README file;</li>
-<li>Linting and automatic imports optimization;</li>
-<li>Updated bib file and citation;</li>
-<li>Few bugfixes.</li>
-</ul>
+* 5 new environments: `fishwood-v0` (ESR), `mo-MountainCarContinuous-v0`, `water-reservoir-v0`, `mo-highway-v0` and `mo-highway-fast-v0`;
+* Revamped README file;
+* Linting and automatic imports optimization;
+* Updated bib file and citation;
+* Few bugfixes.
 
 ## 0.2.0
 
 *Released on 2022-09-25 - [GitHub](https://github.com/Farama-Foundation/MO-Gymnasium/releases/tag/0.2.0) - [PyPI](https://pypi.org/project/mo-gymnasium/0.2.0/)*
 
-<p>Support for new Gym&gt;=0.26 API</p>
+Support for new Gym>=0.26 API
 
 ## 0.1.2
 
