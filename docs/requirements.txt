@@ -1,10 +1,10 @@
 cython
 gymnasium
 mo_gymnasium[all]
-sphinx
+sphinx>=9
 myst-parser
 tqdm
-celshast
+celshast>=0.0.4
 sphinx_github_changelog
 sphinx-sitemap>=2.6
 sphinx-markdown-builder>=0.6
