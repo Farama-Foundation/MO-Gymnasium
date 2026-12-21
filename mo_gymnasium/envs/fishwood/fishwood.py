@@ -30,8 +30,8 @@ class FishWood(gym.Env, EzPickle):
     ## Starting State
     Agent starts in the woods
 
-    ## Termination
-    The episode ends after MAX_TS=200 steps
+    ## Episode Termination
+    The episode is truncated after MAX_TS=200 steps.
 
     ## Arguments
     - fishproba: probability of catching a fish when fishing
@@ -94,7 +94,7 @@ class FishWood(gym.Env, EzPickle):
 
         if self.render_mode == "human":
             self.render()
-        return self._state, rewards, self._timestep == self.MAX_TS, self._timestep == self.MAX_TS, {}
+        return self._state, rewards, False, self._timestep >= self.MAX_TS, {}
 
 
 if __name__ == "__main__":
@@ -104,5 +104,5 @@ if __name__ == "__main__":
     while True:
         env.render()
         obs, r, terminated, truncated, info = env.step(env.action_space.sample())
-        if terminated:
+        if terminated or truncated:
             env.reset()
