@@ -389,8 +389,11 @@ def test_pf_fruit_tree_no_discount():
         ([0, 0, 3, 3, 0, 1, 2, 2, 1, 1], [0.0, 0.0, 1.0]),
         # up, up, left, up, up, right to the gold; left, down, down, right, down, down home: 12 steps
         ([0, 0, 2, 0, 0, 3, 2, 1, 1, 3, 1, 1], [0.0, 1.0, 0.0]),
+        # right, right, up, up, up to the diamond; left, down, left, left, up, up, right to the gold;
+        # left, down, down, right, down, down home: 18 steps
+        ([3, 3, 0, 0, 0, 2, 1, 2, 2, 0, 0, 3, 2, 1, 1, 3, 1, 1], [0.0, 1.0, 1.0]),
     ],
-    ids=["diamond", "gold"],
+    ids=["diamond", "gold", "both"],
 )
 def test_pf_resource_gathering_matches_recorded_return(actions, expected_undiscounted, gamma):
     # These policies never enter an enemy cell, so their return is deterministic: the reward
