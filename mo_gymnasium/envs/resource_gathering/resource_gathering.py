@@ -163,7 +163,10 @@ class ResourceGathering(gym.Env, EzPickle):
         ret6 = 0.9 * np.array([0.0, 1.0, 0.0]) * gamma**9  # Didn't die
         ret6 += 0.1 * np.array([-1.0, 0.0, 0.0]) * gamma**6  # Died to E1
 
-        return get_non_dominated([ret1, ret2, ret3, ret4, ret5, ret6])
+        # Go to both resources, dodging all E's in 18 steps
+        ret7 = np.array([0.0, 1.0, 1.0]) * gamma**17  # Didn't die
+
+        return get_non_dominated([ret1, ret2, ret3, ret4, ret5, ret6, ret7])
 
     def get_map_value(self, pos):
         return self.map[pos[0]][pos[1]]
