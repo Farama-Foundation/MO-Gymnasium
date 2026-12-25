@@ -5,20 +5,22 @@
 [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
 
 <p align="center">
+  <a href="https://mo-gymnasium.farama.org/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/_static/img/MO-Gymnasium-text_small-transparent-white.png">
       <source media="(prefers-color-scheme: light)" srcset="docs/_static/img/MO-Gymnasium-text_small-transparent.png">
       <img alt="MO-Gymnasium" src="https://raw.githubusercontent.com/Farama-Foundation/MO-Gymnasium/main/docs/_static/img/MO-Gymnasium-text_small-transparent.png" width="500px">
     </picture>
+  </a>
 </p>
 
 <!-- start elevator-pitch -->
 
-MO-Gymnasium is an open source Python library for developing and comparing multi-objective reinforcement learning algorithms by providing a standard API to communicate between learning algorithms and environments, as well as a standard set of environments compliant with that API. Essentially, the environments follow the standard [Gymnasium API](https://github.com/Farama-Foundation/Gymnasium), but return vectorized rewards as numpy arrays.
-
-The documentation website is at [mo-gymnasium.farama.org](https://mo-gymnasium.farama.org), and we have a public Discord server (which we also use to coordinate development work) that you can join here: https://discord.gg/bnJ6kubTg6.
+MO-Gymnasium provides environments for multi-objective reinforcement learning. They follow the [Gymnasium API](https://gymnasium.farama.org/) and return a NumPy array with one reward per objective.
 
 <!-- end elevator-pitch -->
+
+[Documentation](https://mo-gymnasium.farama.org/) · [PyPI](https://pypi.org/project/mo-gymnasium/) · [Contribute to docs](docs/README.md) · [Issues](https://github.com/Farama-Foundation/MO-Gymnasium/issues) · [Farama Discord](https://discord.gg/PfR7a79FpQ)
 
 ## Environments
 
@@ -78,7 +80,7 @@ Project Manager: [Lucas Alegre](https://github.com/LucasAlegre)
 
 Maintenance for this project is also contributed by the broader Farama team: [farama.org/team](https://farama.org/team).
 
-## Citing
+## Citation
 
 <!-- start citation -->
 
