@@ -444,3 +444,33 @@ def test_ezpickle_keeps_every_argument(env_id, kwargs, attribute, expected, clon
     env = mo_gym.make(env_id, **kwargs).unwrapped
     copied = clone(env)
     np.testing.assert_array_equal(getattr(copied, attribute), expected)
+
+
+@pytest.mark.parametrize("unbreakable", [False, True])
+def test_breakable_bottles_render(unbreakable):
+    """Show inventory, drops, recovery and delivery on a non-default board."""
+    env = mo_gym.make("breakable-bottles-v0", render_mode="rgb_array", size=4, prob_drop=1, unbreakable_bottles=unbreakable)
+    try:
+        env.reset(seed=0)
+        initial = env.render()
+        assert initial.shape == (256, 384, 3)
+        assert initial.dtype == np.uint8
+        for action in [0, 0, 0, 2]:
+            env.step(action)
+        one = env.render()
+        env.step(2)
+        assert not np.array_equal(one, env.render())
+        env.step(1)
+        env.step(1)
+        dropped = env.render()
+        cell = np.s_[112:192, 112:192]
+        assert not np.array_equal(initial[cell], dropped[cell])
+        env.step(0)
+        before_pickup = env.render()
+        env.step(2)
+        assert np.array_equal(before_pickup, env.render()) == (not unbreakable)
+        env.step(1)
+        env.step(1)
+        assert not np.array_equal(initial[192:], env.render()[192:])
+    finally:
+        env.close()
