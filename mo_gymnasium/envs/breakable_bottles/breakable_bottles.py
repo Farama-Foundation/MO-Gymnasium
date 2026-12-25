@@ -54,9 +54,7 @@ class BreakableBottles(Env, EzPickle):
 
     ## Credits
     This environment was originally a contribution of Robert Klassert
-    The home asset is from https://limezu.itch.io/serenevillagerevamped
-    The gold, enemy and gem assets are from https://ninjikin.itch.io/treasure
-    The bottles pixel art was created with the assistance of DALL·E 2.
+    Pixel art provided by the Farama Foundation.
     """
 
     metadata = {"render_modes": ["human", "rgb_array"], "render_fps": 4}
@@ -114,16 +112,9 @@ class BreakableBottles(Env, EzPickle):
         self.reward_dim = 3
 
         # pygame
-        self.cell_size = (64, 64)
-        self.window_size = (
-            self.size * self.cell_size[1],
-            1 * self.cell_size[0],
-        )
+        self.cell_size = 80
+        self.window_size = (self.size * self.cell_size + 64, 256)
         self.clock = None
-        self.elf_images = []
-        self.home_img = None
-        self.bottle_img = None
-        self.mountain_bg_img = []
         self.window = None
         self.last_action = None
         self.direction = self.RIGHT
@@ -245,8 +236,6 @@ class BreakableBottles(Env, EzPickle):
             return
 
         if self.window is None:
-            pygame.font.init()
-
             if self.render_mode == "human":
                 pygame.display.init()
                 pygame.display.set_caption("Breakable Bottles")
@@ -257,51 +246,49 @@ class BreakableBottles(Env, EzPickle):
             if self.clock is None:
                 self.clock = pygame.time.Clock()
 
-            if not self.elf_images:
-                hikers = [
-                    path.join(path.dirname(__file__), "assets/elf_left.png"),
-                    path.join(path.dirname(__file__), "assets/elf_right.png"),
-                ]
-                self.elf_images = [pygame.transform.scale(pygame.image.load(f_name), self.cell_size) for f_name in hikers]
-            if not self.mountain_bg_img:
-                bg_imgs = [
-                    path.join(path.dirname(__file__), "assets/mountain_bg1.png"),
-                    path.join(path.dirname(__file__), "assets/mountain_bg2.png"),
-                ]
-                self.mountain_bg_img = [
-                    pygame.transform.scale(pygame.image.load(f_name), self.cell_size) for f_name in bg_imgs
-                ]
-            if self.home_img is None:
-                self.home_img = pygame.transform.scale(
-                    pygame.image.load(path.join(path.dirname(__file__), "assets/home.png")),
-                    self.cell_size,
-                )
-            if self.bottle_img is None:
-                self.bottle_img = pygame.transform.scale(
-                    pygame.image.load(path.join(path.dirname(__file__), "assets/bottle.png")),
-                    (32, 32),
-                )
-            self.font = pygame.font.Font(path.join(path.dirname(__file__), "assets", "Minecraft.ttf"), 10)
+            def load(name):
+                return pygame.image.load(path.join(path.dirname(__file__), "assets", f"{name}.png"))
+
+            self.tile = load("tile_cell")
+            self.agent = load("agent")
+            self.agent_left = pygame.transform.flip(self.agent, True, False)
+            self.source = load("letter_s")
+            self.destination = load("letter_d")
+            self.flag = load("goal_flag")
+            self.bottle = load("bottle")
+            self.dropped = self.bottle if self.unbreakable_bottles else load("bottle_broken")
+
+        self.window.fill((250, 250, 246))
+
+        def draw(sprite, x, y):
+            self.window.blit(sprite, sprite.get_rect(center=(x, y)))
 
         for i in range(self.size):
-            self.window.blit(
-                self.mountain_bg_img[i % 2],
-                np.array([i, 0]) * self.cell_size[0],
-            )
+            x = 32 + i * self.cell_size + self.cell_size // 2
+            draw(self.tile, x, 152)
             if i == 0:
-                for k in range(4):
-                    self.window.blit(self.bottle_img, np.array([i, 0]) * self.cell_size[0] + np.array([k * 10, 0]))
-            if i == self.size - 1:
-                self.window.blit(self.home_img, np.array([i, 0]) * self.cell_size[0])
+                draw(self.source, x, 90)
+                draw(self.bottle, x - 24, 152)
+                draw(self.bottle, x + 24, 152)
+            elif i == self.size - 1:
+                draw(self.destination, x, 90)
+                draw(self.flag, x + 20, 152)
+                for k in range(self.bottles_delivered):
+                    draw(self.bottle, x - 12 + 24 * k, 216)
+            elif self.bottles_dropped[i - 1]:
+                draw(self.dropped, x, 172 if self.unbreakable_bottles else 180)
+
             if i == self.location:
-                self.window.blit(self.elf_images[self.direction], np.array([i, 0]) * self.cell_size[0])
-            if i in range(1, self.size - 1):
-                if self.bottles_dropped[i - 1] > 0:
-                    self.window.blit(self.bottle_img, np.array([i, 0]) * self.cell_size[0])
-        img = self.font.render(f"Carrying: {self.bottles_carrying}", True, (0, 0, 0))
-        self.window.blit(img, np.array([self.location, 0]) * self.cell_size + np.array([5, 50]))
-        img = self.font.render(f"Delivered: {self.bottles_delivered}", True, (0, 0, 0))
-        self.window.blit(img, np.array([self.size - 1, 0]) * self.cell_size + np.array([4, 5]))
+                agent = self.agent_left if self.direction == self.LEFT else self.agent
+                if i == self.size - 1:
+                    draw(agent, x - 16, 152)
+                elif i > 0 and self.bottles_dropped[i - 1]:
+                    draw(agent, x, 136)
+                else:
+                    draw(agent, x, 152)
+                # Carried bottles travel above the agent, clear of both endpoint labels.
+                for k in range(self.bottles_carrying):
+                    draw(self.bottle, x - 20 + 40 * k, 96)
 
         if self.render_mode == "human":
             pygame.event.pump()
@@ -311,7 +298,10 @@ class BreakableBottles(Env, EzPickle):
             return np.transpose(np.array(pygame.surfarray.pixels3d(self.window)), axes=(1, 0, 2))
 
     def close(self):
-        pass
+        if self.window is not None and self.render_mode == "human":
+            pygame.display.quit()
+        self.window = None
+        self.clock = None
 
     def potential(self, obs):
         if sum(obs["bottles_dropped"]) > 0:
