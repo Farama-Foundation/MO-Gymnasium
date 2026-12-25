@@ -444,3 +444,19 @@ def test_ezpickle_keeps_every_argument(env_id, kwargs, attribute, expected, clon
     env = mo_gym.make(env_id, **kwargs).unwrapped
     copied = clone(env)
     np.testing.assert_array_equal(getattr(copied, attribute), expected)
+
+
+def test_reacher_v5_reward_uses_state_after_the_physics_step():
+    """The reward depends on the action taken and is measured on the state after the step."""
+    first_rewards = []
+    for action in (0, 8):
+        env = mo_gym.make("mo-reacher-v5")
+        env.reset(seed=0)
+        _, reward, _, _, _ = env.step(action)
+        first_rewards.append(reward)
+        data = env.unwrapped.data
+        tip = data.body("fingertip").xpos[:2]
+        expected = [1 - 4 * np.linalg.norm(tip - data.body(f"target{i}").xpos[:2]) for i in range(1, 5)]
+        np.testing.assert_allclose(reward, expected, rtol=1e-5, atol=1e-6)
+        env.close()
+    assert not np.allclose(first_rewards[0], first_rewards[1])

@@ -13,7 +13,7 @@ DEFAULT_CAMERA_CONFIG = {"trackbodyid": 0}
 class MOReacherEnv(ReacherEnv):
     """
     ## Description
-    Multi-objective version of the [`Reacher-v4` environment](https://gymnasium.farama.org/environments/mujoco/reacher/).
+    Multi-objective version of the [`Reacher-v5` environment](https://gymnasium.farama.org/environments/mujoco/reacher/).
 
     ## Observation Space
     The observation is 6-dimensional and contains:
@@ -27,8 +27,9 @@ class MOReacherEnv(ReacherEnv):
     The reward is 4-dimensional and is defined based on the distance of the tip of the arm and the four target locations.
     For each i={1,2,3,4} it is computed as:
     ```math
-        r_i = 1  - 4 * || finger_tip_coord - target_i ||^2
+        r_i = 1  - 4 * || finger_tip_coord - target_i ||
     ```
+    The reward is computed from the state after the physics step, as in Gymnasium's `Reacher-v5`.
 
     ## Version History:
     See https://gymnasium.farama.org/environments/mujoco/reacher/#version-history
@@ -58,6 +59,10 @@ class MOReacherEnv(ReacherEnv):
 
     def step(self, a):
         real_action = self.action_dict[int(a)]
+        self._step_mujoco_simulation(real_action, self.frame_skip)
+        if self.render_mode == "human":
+            self.render()
+
         vec_reward = np.array(
             [
                 1 - 4 * np.linalg.norm(self.get_body_com("fingertip")[:2] - self.get_body_com("target1")[:2]),
@@ -67,10 +72,6 @@ class MOReacherEnv(ReacherEnv):
             ],
             dtype=np.float32,
         )
-
-        self._step_mujoco_simulation(real_action, self.frame_skip)
-        if self.render_mode == "human":
-            self.render()
 
         ob = self._get_obs()
         return (
