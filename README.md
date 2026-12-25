@@ -5,21 +5,27 @@
 [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
 
 <p align="center">
-    <img src="docs/_static/img/MO-Gymnasium-text_small.png" width="500px"/>
+  <a href="https://mo-gymnasium.farama.org/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/_static/img/MO-Gymnasium-text_small-transparent-white.png">
+      <source media="(prefers-color-scheme: light)" srcset="docs/_static/img/MO-Gymnasium-text_small-transparent.png">
+      <img alt="MO-Gymnasium" src="https://raw.githubusercontent.com/Farama-Foundation/MO-Gymnasium/main/docs/_static/img/MO-Gymnasium-text_small-transparent.png" width="500px">
+    </picture>
+  </a>
 </p>
 
 <!-- start elevator-pitch -->
 
-MO-Gymnasium is an open source Python library for developing and comparing multi-objective reinforcement learning algorithms by providing a standard API to communicate between learning algorithms and environments, as well as a standard set of environments compliant with that API. Essentially, the environments follow the standard [Gymnasium API](https://github.com/Farama-Foundation/Gymnasium), but return vectorized rewards as numpy arrays.
-
-The documentation website is at [mo-gymnasium.farama.org](https://mo-gymnasium.farama.org), and we have a public discord server (which we also use to coordinate development work) that you can join here: https://discord.gg/bnJ6kubTg6.
+MO-Gymnasium provides environments for multi-objective reinforcement learning. They follow the [Gymnasium API](https://gymnasium.farama.org/) and return a NumPy array with one reward per objective.
 
 <!-- end elevator-pitch -->
 
+[Documentation](https://mo-gymnasium.farama.org/) · [PyPI](https://pypi.org/project/mo-gymnasium/) · [Contribute to docs](docs/README.md) · [Issues](https://github.com/Farama-Foundation/MO-Gymnasium/issues) · [Farama Discord](https://discord.gg/PfR7a79FpQ)
+
 ## Environments
 
-MO-Gymnasium includes environments taken from the MORL literature, as well as multi-objective version of classical environments, such as MuJoco.
-The full list of environments is available [here](https://mo-gymnasium.farama.org/environments/all-environments/).
+MO-Gymnasium includes environments taken from the MORL literature, as well as multi-objective versions of classical environments, such as MuJoCo.
+Browse the [grid world](https://mo-gymnasium.farama.org/environments/grid-world/), [classical control](https://mo-gymnasium.farama.org/environments/classical/), [MuJoCo](https://mo-gymnasium.farama.org/environments/mujoco/), and [other environments](https://mo-gymnasium.farama.org/environments/misc/).
 
 ## Installation
 <!-- start install -->
@@ -48,15 +54,15 @@ import numpy as np
 env = mo_gym.make('minecart-v0')
 
 obs, info = env.reset()
-# but vector_reward is a numpy array!
-next_obs, vector_reward, terminated, truncated, info = env.step(your_agent.act(obs))
+# The reward is a NumPy array.
+next_obs, vector_reward, terminated, truncated, info = env.step(env.action_space.sample())
 
 # Optionally, you can scalarize the reward function with the LinearReward wrapper
 env = mo_gym.wrappers.LinearReward(env, weight=np.array([0.8, 0.2, 0.2]))
 ```
-For details on multi-objective MDP's (MOMDP's) and other MORL definitions, see [A practical guide to multi-objective reinforcement learning and planning](https://link.springer.com/article/10.1007/s10458-022-09552-y).
+For details on multi-objective MDPs (MOMDPs) and other MORL definitions, see [A practical guide to multi-objective reinforcement learning and planning](https://link.springer.com/article/10.1007/s10458-022-09552-y).
 
-You can also check more examples in this colab notebook! [![MO-Gym Demo in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Farama-Foundation/MO-Gymnasium/blob/main/mo_gymnasium_demo.ipynb)
+You can also check more examples in this Colab notebook! [![MO-Gym Demo in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Farama-Foundation/MO-Gymnasium/blob/main/mo_gymnasium_demo.ipynb)
 
 <!-- end snippet-usage -->
 
@@ -74,7 +80,7 @@ Project Manager: [Lucas Alegre](https://github.com/LucasAlegre)
 
 Maintenance for this project is also contributed by the broader Farama team: [farama.org/team](https://farama.org/team).
 
-## Citing
+## Citation
 
 <!-- start citation -->
 

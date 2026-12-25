@@ -102,7 +102,7 @@ class DamEnv(gym.Env, EzPickle):
         normalized_action: bool = False,
         initial_state: Optional[np.ndarray] = None,
     ):
-        EzPickle.__init__(self, render_mode, time_limit, nO, penalize, normalized_action)
+        EzPickle.__init__(self, render_mode, time_limit, nO, penalize, normalized_action, initial_state)
         self.render_mode = render_mode
 
         self.observation_space = Box(low=0.0, high=np.inf, shape=(1,), dtype=np.float32)

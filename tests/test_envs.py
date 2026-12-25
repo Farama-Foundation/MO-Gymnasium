@@ -1,3 +1,4 @@
+import copy
 import pickle
 
 import gymnasium as gym
@@ -8,6 +9,7 @@ from gymnasium.utils.env_checker import check_env, data_equivalence
 from gymnasium.utils.env_match import check_environments_match
 
 import mo_gymnasium as mo_gym
+from mo_gymnasium.envs.four_room.four_room import MAZE as FOUR_ROOM_MAZE
 
 
 all_testing_env_specs = []
@@ -36,6 +38,89 @@ def test_minecart_rgb_observations_do_not_share_pixels():
         np.testing.assert_array_equal(env.unwrapped.get_state(update=False), expected)
     finally:
         env.close()
+
+
+def test_minecart_mined_ore_follows_reset_seed():
+    """The resources drawn by MINE come from the seeded env.np_random, not the global numpy RNG."""
+    # Accelerate along the start heading to the mine at (0.84, 0.84), coast, brake inside its
+    # radius, then mine. Actions: ACT_MINE, ACT_LEFT, ACT_RIGHT, ACT_ACCEL, ACT_BRAKE, ACT_NONE = range(6).
+    plan = [3, 3, 3, 5, 5, 4] + [0] * 3
+
+    def rollout():
+        env = mo_gym.make("minecart-v0")
+        obs, _ = env.reset(seed=42)
+        trace = [obs]
+        for action in plan:
+            obs, reward, _, _, _ = env.step(action)
+            trace.append(obs)
+            trace.append(reward)
+        env.close()
+        return trace
+
+    first, second = rollout(), rollout()
+    assert np.any(first[-2][-2:] > 0), "the plan must mine something"
+    for a, b in zip(first, second):
+        np.testing.assert_array_equal(a, b)
+
+
+def test_four_room_start_cell_follows_reset_seed():
+    """With several start cells, reset(seed=...) picks the same one every time."""
+    maze = FOUR_ROOM_MAZE.copy()
+    maze[12, 1:6] = "_"
+
+    def start(env, seed):
+        return tuple(env.reset(seed=seed)[0][:2].tolist())
+
+    for seed in range(5):
+        envs = [mo_gym.make("four-room-v0", maze=maze) for _ in range(2)]
+        starts = [start(env, seed) for env in envs for _ in range(3)]
+        assert len(set(starts)) == 1
+    # the seed does select among the start cells
+    env = mo_gym.make("four-room-v0", maze=maze)
+    assert len({start(env, seed) for seed in range(20)}) > 1
+
+
+def test_four_room_default_observation_space_is_unchanged():
+    """The default maze keeps its observation space."""
+    env = mo_gym.make("four-room-v0").unwrapped
+    assert env.observation_space.shape == (14,)
+    np.testing.assert_array_equal(env.observation_space.low, np.zeros(14))
+    np.testing.assert_array_equal(env.observation_space.high, 13 * np.ones(14))
+
+
+def test_four_room_wide_maze_observations_stay_in_observation_space():
+    """A wide custom maze keeps the column coordinate inside the observation space."""
+    maze = np.array(
+        [
+            [" ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", "G"],
+            [" ", "1", " ", " ", "X", " ", "2", " ", " ", "X", " ", "3", " "],
+            ["_", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " "],
+        ]
+    )
+    env = mo_gym.make("four-room-v0", maze=maze)
+    space = env.observation_space
+    assert space.high[0] == 3 and space.high[1] == 13
+    obs, _ = env.reset(seed=0)
+    assert obs in space
+    env.action_space.seed(0)
+    max_col = 0
+    for _ in range(2000):
+        obs, _, terminated, truncated, _ = env.step(env.action_space.sample())
+        assert obs in space
+        max_col = max(max_col, obs[1])
+        if terminated or truncated:
+            obs, _ = env.reset()
+            assert obs in space
+    assert max_col >= 3, "the rollout must reach columns beyond the row count"
+
+
+@pytest.mark.parametrize("digit", ["0", "4", "9"])
+def test_four_room_unsupported_shape_digit_raises_value_error(digit):
+    """A shape digit without a reward component is rejected when the env is built."""
+    maze = FOUR_ROOM_MAZE.copy()
+    maze[1, 1] = digit
+    with pytest.raises(ValueError, match="only 1, 2 and 3"):
+        mo_gym.make("four-room-v0", maze=maze)
 
 
 @pytest.mark.parametrize(
@@ -275,6 +360,23 @@ def test_concave_pf_dst_no_discount():
         np.testing.assert_array_almost_equal(desired, actual, decimal=2)
 
 
+@pytest.mark.parametrize("env_id", ["deep-sea-treasure-v0", "deep-sea-treasure-concave-v0", "deep-sea-treasure-mirrored-v0"])
+def test_dst_float_state_in_observation_space(env_id):
+    env = mo_gym.make(env_id, float_state=True)
+    obs, _ = env.reset(seed=0)
+    assert env.observation_space.contains(obs)
+
+    # Walk along the surface to the far right of the map, then down the last column.
+    for action in [3] * 25 + [1] * 15:
+        obs, _, terminated, _, _ = env.step(action)
+        assert env.observation_space.contains(obs), obs
+        if terminated:
+            break
+
+    # The walk ends in the bottom right cell, which is exactly the upper bound.
+    np.testing.assert_array_equal(obs, env.observation_space.high)
+
+
 def test_pf_fruit_tree():
     env = mo_gym.make("fruit-tree-v0")
     depth = 6
@@ -297,6 +399,36 @@ def test_pf_fruit_tree_no_discount():
         np.testing.assert_array_almost_equal(desired, actual, decimal=2)
 
 
+@pytest.mark.parametrize("gamma", [0.99, 0.9])
+@pytest.mark.parametrize(
+    "actions, expected_undiscounted",
+    [
+        # up, up, right, right, up to the diamond; down, left, left, down, down home: 10 steps
+        ([0, 0, 3, 3, 0, 1, 2, 2, 1, 1], [0.0, 0.0, 1.0]),
+        # up, up, left, up, up, right to the gold; left, down, down, right, down, down home: 12 steps
+        ([0, 0, 2, 0, 0, 3, 2, 1, 1, 3, 1, 1], [0.0, 1.0, 0.0]),
+        # right, right, up, up, up to the diamond; left, down, left, left, up, up, right to the gold;
+        # left, down, down, right, down, down home: 18 steps
+        ([3, 3, 0, 0, 0, 2, 1, 2, 2, 0, 0, 3, 2, 1, 1, 3, 1, 1], [0.0, 1.0, 1.0]),
+    ],
+    ids=["diamond", "gold", "both"],
+)
+def test_pf_resource_gathering_matches_recorded_return(actions, expected_undiscounted, gamma):
+    # These policies never enter an enemy cell, so their return is deterministic: the reward
+    # arrives on the last step and is discounted by gamma ** (len(actions) - 1).
+    env = mo_gym.wrappers.MORecordEpisodeStatistics(mo_gym.make("resource-gathering-v0"), gamma=gamma)
+    env.reset(seed=0)
+    for action in actions:
+        _, _, terminated, _, info = env.step(action)
+    assert terminated
+
+    expected = np.array(expected_undiscounted) * gamma ** (len(actions) - 1)
+    np.testing.assert_allclose(info["episode"]["dr"], expected, rtol=1e-6)
+
+    discounted_front = env.unwrapped.pareto_front(gamma=gamma)
+    assert any(np.allclose(point, expected) for point in discounted_front), f"{expected} not in {discounted_front}"
+
+
 @pytest.mark.parametrize(
     "env_id",
     [
@@ -315,3 +447,18 @@ def test_mountaincar_terminal_reward_in_space(env_id):
     assert terminated
     assert env.unwrapped.reward_space.contains(reward)
     env.close()
+
+
+@pytest.mark.parametrize(
+    "env_id, kwargs, attribute, expected",
+    [
+        ("water-reservoir-v0", {"initial_state": np.array([10.0], dtype=np.float32)}, "initial_state", np.array([10.0])),
+        ("fruit-tree-v0", {"depth": 5, "render_mode": "rgb_array"}, "render_mode", "rgb_array"),
+    ],
+)
+@pytest.mark.parametrize("clone", [lambda env: pickle.loads(pickle.dumps(env)), copy.deepcopy], ids=["pickle", "deepcopy"])
+def test_ezpickle_keeps_every_argument(env_id, kwargs, attribute, expected, clone):
+    """A pickled or deep-copied env must be rebuilt with the arguments it was created with."""
+    env = mo_gym.make(env_id, **kwargs).unwrapped
+    copied = clone(env)
+    np.testing.assert_array_equal(getattr(copied, attribute), expected)

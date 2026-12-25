@@ -47,13 +47,15 @@ examples/publications
 
 community/community
 release_notes
-Github <https://github.com/Farama-Foundation/MO-Gymnasium>
 Donate <https://farama.org/donations>
-
+GitHub <https://github.com/Farama-Foundation/MO-Gymnasium>
+Contribute to the Docs <https://github.com/Farama-Foundation/MO-Gymnasium/blob/main/docs/README.md>
+Farama Discord <https://discord.gg/PfR7a79FpQ>
 ```
 
-```{project-logo} _static/img/MO-Gymnasium-text_small.png
+```{project-logo} _static/img/MO-Gymnasium-text_small-transparent.png
 :alt: MO-Gymnasium Logo
+:class: farama-black-logo-invert
 ```
 
 ```{project-heading}
