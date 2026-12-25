@@ -63,6 +63,17 @@ def test_minecart_mined_ore_follows_reset_seed():
         np.testing.assert_array_equal(a, b)
 
 
+def test_minecart_distribution_means_match_mined_ore():
+    """The resource means that pareto_front uses are the average amounts that Mine.mine returns."""
+    env = mo_gym.make("minecart-v0").unwrapped
+    env.reset(seed=0)
+    for mine in env.mines:
+        mined = np.array([mine.mine(env.np_random) for _ in range(10_000)])
+        max_std = max(dist.std() for dist in mine.distributions)
+        np.testing.assert_allclose(mine.distribution_means(), mined.mean(axis=0), atol=5 * max_std / np.sqrt(len(mined)))
+    env.close()
+
+
 def test_four_room_start_cell_follows_reset_seed():
     """With several start cells, reset(seed=...) picks the same one every time."""
     maze = FOUR_ROOM_MAZE.copy()
