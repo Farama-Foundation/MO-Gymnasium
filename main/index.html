@@ -345,8 +345,10 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="community/community/">Community</a></li>
 <li class="toctree-l1"><a class="reference internal" href="release_notes/">Release Notes</a></li>
-<li class="toctree-l1"><a class="reference external" href="https://github.com/Farama-Foundation/MO-Gymnasium">Github</a></li>
 <li class="toctree-l1"><a class="reference external" href="https://farama.org/donations">Donate</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/Farama-Foundation/MO-Gymnasium">GitHub</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/Farama-Foundation/MO-Gymnasium/blob/main/docs/README.md">Contribute to the Docs</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://discord.gg/PfR7a79FpQ">Farama Discord</a></li>
 </ul>
 
 </div>
@@ -425,8 +427,7 @@ MO-Gymnasium is a standardized API and a suite of environments for multi-objecti
 <a class="reference internal image-reference" href="_images/mo_cheetah_rect.gif"><img alt="MO-HalfCheetah gif" src="_images/mo_cheetah_rect.gif" style="width: 500px;" />
 </a>
 </figure>
-<p>MO-Gymnasium is an open source Python library for developing and comparing multi-objective reinforcement learning algorithms by providing a standard API to communicate between learning algorithms and environments, as well as a standard set of environments compliant with that API. Essentially, the environments follow the standard <a class="reference external" href="https://github.com/Farama-Foundation/Gymnasium">Gymnasium API</a>, but return vectorized rewards as numpy arrays.</p>
-<p>The documentation website is at <a class="reference external" href="https://mo-gymnasium.farama.org">mo-gymnasium.farama.org</a>, and we have a public Discord server (which we also use to coordinate development work) that you can join here: https://discord.gg/bnJ6kubTg6.</p>
+<p>MO-Gymnasium provides environments for multi-objective reinforcement learning. They follow the <a class="reference external" href="https://gymnasium.farama.org/">Gymnasium API</a> and return a NumPy array with one reward per objective.</p>
 <section id="api">
 <h1>API<a class="headerlink" href="#api" title="Link to this heading">¶</a></h1>
 <p>As for Gymnasium, the MO-Gymnasium API models environments as simple Python <code class="docutils literal notranslate"><span class="pre">env</span></code> classes. Creating environment instances and interacting with them is very simple - here’s an example using the “minecart-v0” environment:</p>

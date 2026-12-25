@@ -1,8 +1,6 @@
 ![MO-HalfCheetah gif](_static/mo_cheetah_rect.gif)
 
-MO-Gymnasium is an open source Python library for developing and comparing multi-objective reinforcement learning algorithms by providing a standard API to communicate between learning algorithms and environments, as well as a standard set of environments compliant with that API. Essentially, the environments follow the standard [Gymnasium API](https://github.com/Farama-Foundation/Gymnasium), but return vectorized rewards as numpy arrays.
-
-The documentation website is at [mo-gymnasium.farama.org](https://mo-gymnasium.farama.org), and we have a public Discord server (which we also use to coordinate development work) that you can join here: https://discord.gg/bnJ6kubTg6.
+MO-Gymnasium provides environments for multi-objective reinforcement learning. They follow the [Gymnasium API](https://gymnasium.farama.org/) and return a NumPy array with one reward per objective.
 
 # API
 
