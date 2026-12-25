@@ -1,3 +1,4 @@
+import gymnasium as gym
 import numpy as np
 import pytest
 
@@ -76,8 +77,6 @@ def test_normalization_wrapper():
 @pytest.mark.parametrize("ending", ["terminal", "truncated", "manual"])
 def test_normalization_episode_returns(gamma, ending):
     """Each episode contributes its full discounted prefixes, including its last step."""
-    import gymnasium as gym
-
     env = mo_gym.make("deep-sea-treasure-v0")
     if ending == "truncated":
         env = gym.wrappers.TimeLimit(env, max_episode_steps=2)
@@ -241,3 +240,30 @@ def test_max_and_skip_uses_last_observations(skip, limit, action):
     finally:
         native.close()
         wrapped.close()
+
+
+@pytest.mark.parametrize(
+    "wrapper, kwargs",
+    [
+        (LinearReward, {"weight": np.array([0.3, 0.7])}),
+        (MONormalizeReward, {"idx": 1, "gamma": 0.5, "epsilon": 1e-4}),
+        (MOClipReward, {"idx": 1, "min_r": -0.5, "max_r": 0.0}),
+        (MORecordEpisodeStatistics, {"gamma": 0.9, "buffer_length": 7, "stats_key": "stats"}),
+        (MOMaxAndSkipObservation, {"skip": 3}),
+    ],
+)
+def test_wrapped_env_is_recreated_from_its_spec(wrapper, kwargs):
+    """`gym.make(env.spec)` rebuilds the wrapper with the same arguments and the same rollout."""
+    env = wrapper(mo_gym.make("deep-sea-treasure-v0"), **kwargs)
+    clone = gym.make(env.spec)
+    try:
+        assert type(clone) is wrapper
+        np.testing.assert_equal(clone.spec.additional_wrappers[-1].kwargs, kwargs)
+
+        np.testing.assert_array_equal(env.reset(seed=0)[0], clone.reset(seed=0)[0])
+        for action in [3, 3, 1]:
+            for expected, actual in zip(env.step(action)[:4], clone.step(action)[:4]):
+                np.testing.assert_array_equal(expected, actual)
+    finally:
+        env.close()
+        clone.close()
