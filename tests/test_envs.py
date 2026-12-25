@@ -381,6 +381,27 @@ def test_pf_fruit_tree_no_discount():
         np.testing.assert_array_almost_equal(desired, actual, decimal=2)
 
 
+def test_resource_gathering_render():
+    """Collected resources disappear until reset, and rendering is deterministic."""
+    env = mo_gym.make("resource-gathering-v0", render_mode="rgb_array")
+    try:
+        env.reset(seed=0)
+        initial = env.render()
+        assert initial.shape == (384, 384, 3)
+        assert initial.dtype == np.uint8
+        np.testing.assert_array_equal(initial, env.render())
+        # Visit the gold from the left, then the gem from below, avoiding both enemies.
+        for action in [2, 0, 0, 0, 0, 3, 2, 1, 1, 3, 3, 3, 0, 1]:
+            env.step(action)
+        collected = env.render()
+        for cell in [np.s_[32:96, 160:224], np.s_[96:160, 288:352]]:
+            assert not np.array_equal(initial[cell], collected[cell])
+        env.reset(seed=0)
+        np.testing.assert_array_equal(initial, env.render())
+    finally:
+        env.close()
+
+
 @pytest.mark.parametrize("gamma", [0.99, 0.9])
 @pytest.mark.parametrize(
     "actions, expected_undiscounted",
