@@ -415,12 +415,7 @@ class Minecart(gym.Env, EzPickle):
                 self.mines[i].distributions = mine_distributions[i]
 
     def initialize_mines(self):
-        """Assign a random rotation to each mine, and initialize the necessary sprites
-        for the Pygame backend
-        """
-
-        for mine in self.mines:
-            mine.rotation = np.random.randint(0, 360)
+        """Initialize the mine sprites for the Pygame backend, rotated by the angles drawn in reset"""
 
         self.mine_sprites = pygame.sprite.Group()
         self.mine_rects = []
@@ -576,11 +571,8 @@ class Minecart(gym.Env, EzPickle):
         """
         super().reset(seed=seed)
 
-        if self.canvas is None and self.image_observation:
-            self.render()  # init pygame
-
-        if self.image_observation:
-            self.render_pygame()
+        for mine in self.mines:
+            mine.rotation = int(self.np_random.integers(0, 360))
 
         self.cart.content = np.zeros(self.ore_cnt)
         self.cart.pos = np.array(HOME_POS)
@@ -588,6 +580,13 @@ class Minecart(gym.Env, EzPickle):
         self.cart.angle = 45
         self.cart.departed = False
         self.end = False
+
+        if self.canvas is not None:
+            self.initialize_mines()  # apply the new rotations
+        if self.image_observation:
+            if self.canvas is None:
+                self.render()  # init pygame
+            self.render_pygame()
         if self.render_mode == "human":
             self.render()
         return self.get_state(), {}
@@ -703,6 +702,7 @@ class Mine:
     def __init__(self, ore_cnt, x, y):
         self.distributions = [scipy.stats.norm(np.random.random(), np.random.random()) for _ in range(ore_cnt)]
         self.pos = np.array((x, y))
+        self.rotation = 0
 
     def distance(self, cart):
         return mag(cart.pos - self.pos)
