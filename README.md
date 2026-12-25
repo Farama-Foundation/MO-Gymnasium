@@ -1,4 +1,4 @@
-[![Python](https://img.shields.io/pypi/pyversions/mo-gymnasium.svg)](https://badge.fury.io/py/mo-gymnasium)
+[![Python](https://img.shields.io/pypi/pyversions/mo-gymnasium.svg)](https://pypi.org/project/mo-gymnasium/)
 [![PyPI](https://badge.fury.io/py/mo-gymnasium.svg)](https://badge.fury.io/py/mo-gymnasium)
 [![tests](https://github.com/Farama-Foundation/MO-Gymnasium/actions/workflows/test.yml/badge.svg?branch=main&event=push)](https://github.com/Farama-Foundation/MO-Gymnasium/actions/workflows/test.yml)
 [![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit&logoColor=white)](https://pre-commit.com/)
