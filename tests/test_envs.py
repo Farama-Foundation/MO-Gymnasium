@@ -444,3 +444,14 @@ def test_ezpickle_keeps_every_argument(env_id, kwargs, attribute, expected, clon
     env = mo_gym.make(env_id, **kwargs).unwrapped
     copied = clone(env)
     np.testing.assert_array_equal(getattr(copied, attribute), expected)
+
+
+def test_fishwood_time_limit_truncates():
+    """The 200-step time limit is not a terminal state of the MDP."""
+    env = mo_gym.make("fishwood-v0")
+    env.reset(seed=0)
+    for step in range(1, 201):
+        _, _, terminated, truncated, _ = env.step(env.action_space.sample())
+        assert not terminated
+        assert truncated == (step == 200)
+    env.close()
