@@ -16,14 +16,14 @@
 
 MO-Gymnasium is an open source Python library for developing and comparing multi-objective reinforcement learning algorithms by providing a standard API to communicate between learning algorithms and environments, as well as a standard set of environments compliant with that API. Essentially, the environments follow the standard [Gymnasium API](https://github.com/Farama-Foundation/Gymnasium), but return vectorized rewards as numpy arrays.
 
-The documentation website is at [mo-gymnasium.farama.org](https://mo-gymnasium.farama.org), and we have a public discord server (which we also use to coordinate development work) that you can join here: https://discord.gg/bnJ6kubTg6.
+The documentation website is at [mo-gymnasium.farama.org](https://mo-gymnasium.farama.org), and we have a public Discord server (which we also use to coordinate development work) that you can join here: https://discord.gg/bnJ6kubTg6.
 
 <!-- end elevator-pitch -->
 
 ## Environments
 
-MO-Gymnasium includes environments taken from the MORL literature, as well as multi-objective version of classical environments, such as MuJoco.
-The full list of environments is available [here](https://mo-gymnasium.farama.org/environments/all-environments/).
+MO-Gymnasium includes environments taken from the MORL literature, as well as multi-objective versions of classical environments, such as MuJoCo.
+Browse the [grid world](https://mo-gymnasium.farama.org/environments/grid-world/), [classical control](https://mo-gymnasium.farama.org/environments/classical/), [MuJoCo](https://mo-gymnasium.farama.org/environments/mujoco/), and [other environments](https://mo-gymnasium.farama.org/environments/misc/).
 
 ## Installation
 <!-- start install -->
@@ -52,15 +52,15 @@ import numpy as np
 env = mo_gym.make('minecart-v0')
 
 obs, info = env.reset()
-# but vector_reward is a numpy array!
-next_obs, vector_reward, terminated, truncated, info = env.step(your_agent.act(obs))
+# The reward is a NumPy array.
+next_obs, vector_reward, terminated, truncated, info = env.step(env.action_space.sample())
 
 # Optionally, you can scalarize the reward function with the LinearReward wrapper
 env = mo_gym.wrappers.LinearReward(env, weight=np.array([0.8, 0.2, 0.2]))
 ```
-For details on multi-objective MDP's (MOMDP's) and other MORL definitions, see [A practical guide to multi-objective reinforcement learning and planning](https://link.springer.com/article/10.1007/s10458-022-09552-y).
+For details on multi-objective MDPs (MOMDPs) and other MORL definitions, see [A practical guide to multi-objective reinforcement learning and planning](https://link.springer.com/article/10.1007/s10458-022-09552-y).
 
-You can also check more examples in this colab notebook! [![MO-Gym Demo in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Farama-Foundation/MO-Gymnasium/blob/main/mo_gymnasium_demo.ipynb)
+You can also check more examples in this Colab notebook! [![MO-Gym Demo in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Farama-Foundation/MO-Gymnasium/blob/main/mo_gymnasium_demo.ipynb)
 
 <!-- end snippet-usage -->
 
