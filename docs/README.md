@@ -6,7 +6,7 @@ For more information about how to contribute to the documentation go to our [CON
 
 ## Build the Documentation
 
-Install the required packages and Gymnasium (or your fork):
+From the MO-Gymnasium repository root, install MO-Gymnasium and the documentation dependencies:
 
 ```
 pip install -r docs/requirements.txt
