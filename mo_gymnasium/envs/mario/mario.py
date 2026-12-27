@@ -4,7 +4,7 @@ import gymnasium as gym
 import numpy as np
 from gym_super_mario_bros import SuperMarioBrosEnv
 from gym_super_mario_bros.actions import SIMPLE_MOVEMENT
-from gymnasium.utils import EzPickle, seeding
+from gymnasium.utils import EzPickle
 
 # from stable_baselines3.common.atari_wrappers import MaxAndSkipEnv
 from nes_py.nes_env import SCREEN_SHAPE_24_BIT
@@ -20,7 +20,8 @@ class MOSuperMarioBros(SuperMarioBrosEnv, gym.Env, EzPickle):
     ## Description
     Multi-objective version of the SuperMarioBro environment.
 
-    Obs: To run this environment, it is required numpy==1.21 due to nes-py dependency.
+    The NumPy 2 compatible backend requires Python 3.13 or newer and only supports the vanilla ROM.
+    The former default `rom_mode="pixel"` is accepted for backwards compatibility and uses the vanilla ROM.
 
     See [gym-super-mario-bros](https://github.com/Kautenja/gym-super-mario-bros) for more information.
 
@@ -48,8 +49,9 @@ class MOSuperMarioBros(SuperMarioBrosEnv, gym.Env, EzPickle):
         render_mode: Optional[str] = None,
     ):
         EzPickle.__init__(self, rom_mode, lost_levels, target, objectives, death_as_penalty, render_mode)
-        self.render_mode = render_mode
-        super().__init__(rom_mode, lost_levels, target)
+        if rom_mode not in ("pixel", "vanilla"):
+            raise ValueError("gym-super-mario-bros 9 only supports the vanilla ROM.")
+        super().__init__(lost_levels=lost_levels, target=target, render_mode=render_mode)
 
         self.objectives = set(objectives)
         self.death_as_penalty = death_as_penalty
@@ -96,17 +98,16 @@ class MOSuperMarioBros(SuperMarioBrosEnv, gym.Env, EzPickle):
         self.done_when_dead = True
 
     def reset(self, seed=None, **kwargs):
-        self._np_random, seed = seeding.np_random(seed)  # this is not used
         self.coin = 0
         self.x_pos = 0
         self.time = 0
         self.score = 0
         self.stage_bonus = 0
         self.lives = 2
-        obs = super().reset()
+        obs, info = super().reset(seed=seed, **kwargs)
         if self.render_mode == "human":
             self.render()
-        return obs, {}
+        return obs, info
 
     def render(self):
         if self.render_mode is None:
@@ -118,13 +119,10 @@ class MOSuperMarioBros(SuperMarioBrosEnv, gym.Env, EzPickle):
             )
             return
 
-        if self.render_mode == "human":
-            super().render(mode="human")
-        elif self.render_mode == "rgb_array":
-            return super().render(mode="rgb_array")
+        return super().render()
 
     def step(self, action):
-        obs, reward, done, info = super().step(action)
+        obs, _, done, truncated, info = super().step(action)
 
         if self.single_stage and info["flag_get"]:
             self.stage_bonus = 10000
@@ -199,7 +197,7 @@ class MOSuperMarioBros(SuperMarioBrosEnv, gym.Env, EzPickle):
         if self.render_mode == "human":
             self.render()
 
-        return obs, vec_reward, bool(done), False, info
+        return obs, vec_reward, bool(done), truncated, info
 
 
 if __name__ == "__main__":
