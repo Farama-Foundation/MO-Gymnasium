@@ -343,8 +343,9 @@ def test_concave_pf_dst_no_discount():
 
 
 @pytest.mark.parametrize("env_id", ["deep-sea-treasure-v0", "deep-sea-treasure-concave-v0", "deep-sea-treasure-mirrored-v0"])
-def test_dst_float_state_in_observation_space(env_id):
-    env = mo_gym.make(env_id, float_state=True)
+@pytest.mark.parametrize("float_state", [False, True])
+def test_dst_observation_space_bounds(env_id, float_state):
+    env = mo_gym.make(env_id, float_state=float_state)
     obs, _ = env.reset(seed=0)
     assert env.observation_space.contains(obs)
 
