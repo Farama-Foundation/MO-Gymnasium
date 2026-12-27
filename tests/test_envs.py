@@ -1,5 +1,6 @@
 import copy
 import pickle
+from unittest.mock import patch
 
 import gymnasium as gym
 import numpy as np
@@ -20,6 +21,31 @@ for env_spec in gym.envs.registry.values():
     # collect MO Gymnasium envs
     if env_spec.entry_point.split(".")[0] == "mo_gymnasium" and "mario" not in env_spec.id:
         all_testing_env_specs.append(env_spec)
+
+
+def test_mario_gymnasium_api():
+    """Check the optional backend's API without starting an emulator."""
+    pytest.importorskip("gym_super_mario_bros")
+    from gym_super_mario_bros import SuperMarioBrosEnv
+
+    from mo_gymnasium.envs.mario.mario import MOSuperMarioBros
+
+    with patch.object(SuperMarioBrosEnv, "__init__", autospec=True, return_value=None) as init:
+        env = MOSuperMarioBros(render_mode="rgb_array")
+        init.assert_called_once_with(env, lost_levels=False, target=None, render_mode="rgb_array")
+    env.render_mode = "rgb_array"
+    frame = np.zeros(env.observation_space.shape, dtype=np.uint8)
+    with patch.object(SuperMarioBrosEnv, "reset", autospec=True, return_value=(frame, {"life": 2})) as reset:
+        obs, info = env.reset(seed=42, options={})
+        reset.assert_called_once_with(env, seed=42, options={})
+        assert obs is frame and info["life"] == 2
+    data = dict(flag_get=False, x_pos=1, time=400, life=2, coins=0, score=0)
+    with patch.object(SuperMarioBrosEnv, "step", autospec=True, return_value=(frame, 0, False, True, data)):
+        obs, reward, terminated, truncated, _ = env.step(0)
+        assert obs is frame and not terminated and truncated
+        assert env.reward_space.contains(reward)
+    with patch.object(SuperMarioBrosEnv, "render", autospec=True, return_value=frame):
+        assert env.render() is frame
 
 
 def test_minecart_rgb_observations_do_not_share_pixels():
