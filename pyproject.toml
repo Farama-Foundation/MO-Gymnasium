@@ -32,7 +32,7 @@ dynamic = ["version"]
 [project.optional-dependencies]
 # Update dependencies in `all` if any are added or removed
 mario = ["nes-py >=9.0.1", "gym-super-mario-bros >=9.1.0"]
-minecart = ["scipy >=1.7.3"]
+minecart = ["scipy >=1.13.0"]
 mujoco = ["mujoco >=2.2.0", "imageio >=2.14.1"]
 highway = ["highway-env >=1.8"]
 box2d = ["box2d-py ==2.3.5", "swig ==4.*"]
@@ -43,7 +43,7 @@ all = [
     "nes-py >=9.0.1; python_version >= '3.13'",
     "gym-super-mario-bros >=9.1.0; python_version >= '3.13'",
     # minecart
-    "scipy >=1.7.3",
+    "scipy >=1.13.0",
     # mujoco
     "imageio >=2.14.1",
     "mujoco >=2.2.0",
