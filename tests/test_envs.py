@@ -277,6 +277,28 @@ def assert_equals(a, b, prefix=None):
         assert a == b
 
 
+@pytest.mark.parametrize("env_id", ["deep-sea-treasure-v0", "deep-sea-treasure-concave-v0", "deep-sea-treasure-mirrored-v0"])
+@pytest.mark.parametrize("gamma", [0.0, 0.9, 0.99, 1.0])
+def test_dst_pareto_front_matches_nondominated_returns(env_id, gamma):
+    """Compare against the recorded returns of the shortest paths to all ten treasures."""
+    with mo_gym.wrappers.MORecordEpisodeStatistics(mo_gym.make(env_id), gamma=gamma) as env:
+        returns = []
+        for offset in range(10):
+            env.reset(seed=0)
+            # Move right along the surface, then dive straight down to the treasure.
+            for action in [3] * offset + [1] * 10:
+                _, _, terminated, _, info = env.step(action)
+                if terminated:
+                    break
+            assert terminated
+            returns.append(info["episode"]["dr"])
+
+        expected = [
+            point for point in returns if not any(np.all(other >= point) and np.any(other > point) for other in returns)
+        ]
+        np.testing.assert_allclose(env.unwrapped.pareto_front(gamma), expected, rtol=1e-6)
+
+
 def test_ccs_dst():
     env = mo_gym.make("deep-sea-treasure-v0")
 

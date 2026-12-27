@@ -190,13 +190,14 @@ class DeepSeaTreasure(gym.Env, EzPickle):
         self.rock_img = None
 
     def pareto_front(self, gamma: float) -> List[np.ndarray]:
-        """Return the discounted pareto front of the environment.
+        """Return the discounted Pareto front of the environment.
 
         Args:
             gamma: the discount factor.
 
         Returns:
-            The discounted pareto front.
+            Non-dominated returns in order of increasing travel time. Discounting
+            can make a nearer treasure dominate a more distant one.
 
         """
 
@@ -204,9 +205,14 @@ class DeepSeaTreasure(gym.Env, EzPickle):
             """Discounted time for a given number of steps."""
             return np.sum(np.array([gamma**i for i in range(int(n))]))
 
-        # The first element is discounted based on the number of steps to reach there (which is -p[1])
-        # e.g. if it takes 1 step to reach 0.7, the discounted value is 0.7 * gamma ** 0
-        discounted_front = [np.array([p[0] * gamma ** (-p[1] - 1), -discount_time(-p[1])]) for p in self._pareto_front]
+        # The fronts are ordered by increasing travel time. A longer trip
+        # must improve on the best discounted treasure so far to avoid domination.
+        discounted_front = []
+        for treasure, time_penalty in self._pareto_front:
+            steps = -time_penalty
+            value = treasure * gamma ** (steps - 1)
+            if not discounted_front or value > discounted_front[-1][0]:
+                discounted_front.append(np.array([value, -discount_time(steps)]))
         return discounted_front
 
     def _get_map_value(self, pos):
