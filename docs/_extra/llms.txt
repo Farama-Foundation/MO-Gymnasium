@@ -6,7 +6,7 @@ Key points for using MO-Gymnasium:
 
 - Install with `pip install mo-gymnasium`; some environment families need extra dependencies, e.g., `pip install "mo-gymnasium[mujoco]"`, or `pip install "mo-gymnasium[all]"` for all of them.
 - Create environments with `mo_gymnasium.make` (`import mo_gymnasium as mo_gym; env = mo_gym.make("minecart-v0")`). `step` returns `(observation, vector_reward, terminated, truncated, info)`, where `vector_reward` is a NumPy array; its shape and bounds are given by `env.unwrapped.reward_space`.
-- Environment IDs carry a version suffix, e.g., `deep-sea-treasure-v0`, `resource-gathering-v0`, `mo-mountaincar-v0`, `mo-lunar-lander-v3`, `minecart-v0`, `mo-highway-v0` and `mo-halfcheetah-v5`.
+- Environment IDs carry a version suffix, e.g., `deep-sea-treasure-v0`, `resource-gathering-v1`, `mo-mountaincar-v0`, `mo-lunar-lander-v3`, `minecart-v0`, `mo-highway-v0` and `mo-halfcheetah-v5`.
 - To use single-objective algorithms, scalarize the reward with `mo_gym.wrappers.LinearReward(env, weight=np.array([...]))`. MORL algorithms that use this API are in [MORL-Baselines](https://github.com/LucasAlegre/morl-baselines).
 
 Every page is also available as markdown by replacing the trailing `/` of its URL with `.md` (e.g., https://mo-gymnasium.farama.org/introduction/api.md), as linked below. These URLs are for the latest release; the docs for the main branch and older releases are at `https://mo-gymnasium.farama.org/main/` and `https://mo-gymnasium.farama.org/v<version>/`.

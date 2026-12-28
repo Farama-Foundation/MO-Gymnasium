@@ -40,6 +40,10 @@ class ResourceGathering(gym.Env, EzPickle):
     ## Episode Termination
     The episode terminates when the agent returns home, or when the agent is killed by an enemy.
 
+    ## Version History
+    - v1: Trying to move off the map from home no longer ends the episode.
+    - v0: Initial version.
+
     ## Credits
     The home asset is from https://limezu.itch.io/serenevillagerevamped
     The gold, enemy and gem assets are from https://ninjikin.itch.io/treasure
@@ -279,7 +283,8 @@ class ResourceGathering(gym.Env, EzPickle):
         next_pos = self.current_pos + self.dir[action]
         self.last_action = action
 
-        if self.is_valid_state(next_pos):
+        moved = self.is_valid_state(next_pos)
+        if moved:
             self.current_pos = next_pos
 
         vec_reward = np.zeros(3, dtype=np.float32)
@@ -294,7 +299,7 @@ class ResourceGathering(gym.Env, EzPickle):
             if self.np_random.random() < 0.1:
                 vec_reward[0] = -1.0
                 done = True
-        elif cell == "H":
+        elif cell == "H" and moved:
             done = True
             vec_reward[1] = self.has_gold
             vec_reward[2] = self.has_gem
@@ -315,7 +320,7 @@ class ResourceGathering(gym.Env, EzPickle):
 if __name__ == "__main__":
     import mo_gymnasium as mo_gym
 
-    env = mo_gym.make("resource-gathering-v0", render_mode="human")
+    env = mo_gym.make("resource-gathering-v1", render_mode="human")
     terminated = False
     env.reset()
     while True:
