@@ -41,8 +41,7 @@ class ResourceGathering(gym.Env, EzPickle):
     The episode terminates when the agent returns home, or when the agent is killed by an enemy.
 
     ## Credits
-    The home asset is from https://limezu.itch.io/serenevillagerevamped
-    The gold, enemy and gem assets are from https://ninjikin.itch.io/treasure
+    Pixel art provided by the Farama Foundation.
     """
 
     metadata = {"render_modes": ["human", "rgb_array"], "render_fps": 4}
@@ -81,18 +80,11 @@ class ResourceGathering(gym.Env, EzPickle):
 
         # pygame
         self.size = 5
-        self.cell_size = (64, 64)
-        self.window_size = (
-            self.map.shape[1] * self.cell_size[1],
-            self.map.shape[0] * self.cell_size[0],
-        )
+        self.cell_size = 64
+        self.border = 32
+        side = self.size * self.cell_size + 2 * self.border
+        self.window_size = (side, side)
         self.clock = None
-        self.elf_images = []
-        self.gold_img = None
-        self.gem_img = None
-        self.enemy_img = None
-        self.home_img = None
-        self.mountain_bg_img = []
         self.window = None
         self.last_action = None
 
@@ -195,60 +187,38 @@ class ResourceGathering(gym.Env, EzPickle):
             if self.clock is None:
                 self.clock = pygame.time.Clock()
 
-            if not self.elf_images:
-                hikers = [
-                    path.join(path.dirname(__file__), "assets/elf_up.png"),
-                    path.join(path.dirname(__file__), "assets/elf_down.png"),
-                    path.join(path.dirname(__file__), "assets/elf_left.png"),
-                    path.join(path.dirname(__file__), "assets/elf_right.png"),
-                ]
-                self.elf_images = [pygame.transform.scale(pygame.image.load(f_name), self.cell_size) for f_name in hikers]
-            if not self.mountain_bg_img:
-                bg_imgs = [
-                    path.join(path.dirname(__file__), "assets/mountain_bg1.png"),
-                    path.join(path.dirname(__file__), "assets/mountain_bg2.png"),
-                ]
-                self.mountain_bg_img = [
-                    pygame.transform.scale(pygame.image.load(f_name), self.cell_size) for f_name in bg_imgs
-                ]
-            if self.gold_img is None:
-                self.gold_img = pygame.transform.scale(
-                    pygame.image.load(path.join(path.dirname(__file__), "assets/gold.png")),
-                    (0.6 * self.cell_size[0], 0.6 * self.cell_size[1]),
-                )
-            if self.gem_img is None:
-                self.gem_img = pygame.transform.scale(
-                    pygame.image.load(path.join(path.dirname(__file__), "assets/gem.png")),
-                    (0.6 * self.cell_size[0], 0.6 * self.cell_size[1]),
-                )
-            if self.enemy_img is None:
-                self.enemy_img = pygame.transform.scale(
-                    pygame.image.load(path.join(path.dirname(__file__), "assets/enemy.png")),
-                    (0.8 * self.cell_size[0], 0.8 * self.cell_size[1]),
-                )
-            if self.home_img is None:
-                self.home_img = pygame.transform.scale(
-                    pygame.image.load(path.join(path.dirname(__file__), "assets/home.png")),
-                    self.cell_size,
-                )
+            def load(name):
+                return pygame.image.load(path.join(path.dirname(__file__), "assets", f"{name}.png"))
 
-        for i in range(self.map.shape[0]):
-            for j in range(self.map.shape[1]):
-                check_board_mask = i % 2 ^ j % 2
-                self.window.blit(
-                    self.mountain_bg_img[check_board_mask],
-                    np.array([j, i]) * self.cell_size[0],
-                )
-                if self.map[i, j] == "R1" and not self.has_gold:
-                    self.window.blit(self.gold_img, np.array([j + 0.22, i + 0.25]) * self.cell_size[0])
-                elif self.map[i, j] == "R2" and not self.has_gem:
-                    self.window.blit(self.gem_img, np.array([j + 0.22, i + 0.25]) * self.cell_size[0])
-                elif self.map[i, j] == "E1" or self.map[i, j] == "E2":
-                    self.window.blit(self.enemy_img, np.array([j + 0.1, i + 0.1]) * self.cell_size[0])
-                elif self.map[i, j] == "H":
-                    self.window.blit(self.home_img, np.array([j, i]) * self.cell_size[0])
-        last_action = self.last_action if self.last_action is not None else 2
-        self.window.blit(self.elf_images[last_action], self.current_pos[::-1] * self.cell_size[0])
+            self.grass = [load(f"tile_grass_{variant}") for variant in "abcd"]
+            self.agent = load("agent")
+            self.home = load("home")
+            self.dragon = load("dragon")
+            self.gold = load("gold_ingot")
+            self.gem = load("gem")
+
+        self.window.fill((250, 250, 246))
+        sprites = {
+            "R1": None if self.has_gold else self.gold,
+            "R2": None if self.has_gem else self.gem,
+            "E1": self.dragon,
+            "E2": self.dragon,
+            "H": self.home,
+        }
+        for (row, col), cell in np.ndenumerate(self.map):
+            x = self.border + col * self.cell_size
+            y = self.border + row * self.cell_size
+            # Vary the texture without consuming the environment's random numbers.
+            tile = self.grass[(row + col) % len(self.grass)]
+            rect = self.window.blit(tile, (x, y))
+            sprite = sprites.get(cell)
+            occupied = (row, col) == tuple(self.current_pos)
+            if sprite is not None:
+                center = rect.move(-6, 8).center if occupied else rect.center
+                self.window.blit(sprite, sprite.get_rect(center=center))
+            if occupied:
+                center = rect.move(10, -10).center if sprite is not None else rect.center
+                self.window.blit(self.agent, self.agent.get_rect(center=center))
 
         if self.render_mode == "human":
             pygame.event.pump()
