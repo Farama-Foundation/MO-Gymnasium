@@ -29,6 +29,21 @@ def test_mo_sync_wrapper():
     envs.close()
 
 
+@pytest.mark.parametrize("copy", [True, False])
+def test_sync_partial_reset_preserves_running_observation(copy):
+    envs = MOSyncVectorEnv([lambda: mo_gym.make("deep-sea-treasure-v0") for _ in range(2)], copy=copy)
+    try:
+        envs.reset(seed=42)
+        obs, _, terminated, _, _ = envs.step([1, 3])
+        np.testing.assert_array_equal(terminated, [True, False])
+        np.testing.assert_array_equal(obs, [[1, 0], [0, 1]])
+
+        obs, _ = envs.reset(options={"reset_mask": terminated})
+        np.testing.assert_array_equal(obs, [[0, 0], [0, 1]])
+    finally:
+        envs.close()
+
+
 def test_mo_async_wrapper():
     num_envs = 3
     envs = MOAsyncVectorEnv([lambda: mo_gym.make("deep-sea-treasure-v0") for _ in range(num_envs)])

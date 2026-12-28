@@ -84,17 +84,17 @@ class MOSyncVectorEnv(SyncVectorEnv):
         """
         actions = iterate(self.action_space, actions)
 
-        observations, infos = [], {}
+        infos = {}
         for i, action in enumerate(actions):
             if self._autoreset_envs[i]:
-                env_obs, env_info = self.envs[i].reset()
+                self._env_obs[i], env_info = self.envs[i].reset()
 
                 self._rewards[i] = np.zeros(self.reward_space.shape[0])  # This overrides Gymnasium's implem
                 self._terminations[i] = False
                 self._truncations[i] = False
             else:
                 (
-                    env_obs,
+                    self._env_obs[i],
                     self._rewards[i],
                     self._terminations[i],
                     self._truncations[i],
@@ -103,11 +103,10 @@ class MOSyncVectorEnv(SyncVectorEnv):
                     i
                 ].step(action)
 
-            observations.append(env_obs)
             infos = self._add_info(infos, env_info, i)
 
         # Concatenate the observations
-        self._observations = concatenate(self.single_observation_space, observations, self._observations)
+        self._observations = concatenate(self.single_observation_space, self._env_obs, self._observations)
         self._autoreset_envs = np.logical_or(self._terminations, self._truncations)
 
         return (
