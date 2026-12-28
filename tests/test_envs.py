@@ -395,7 +395,7 @@ def test_pf_fruit_tree_no_discount():
 def test_pf_resource_gathering_matches_recorded_return(actions, expected_undiscounted, gamma):
     # These policies never enter an enemy cell, so their return is deterministic: the reward
     # arrives on the last step and is discounted by gamma ** (len(actions) - 1).
-    env = mo_gym.wrappers.MORecordEpisodeStatistics(mo_gym.make("resource-gathering-v0"), gamma=gamma)
+    env = mo_gym.wrappers.MORecordEpisodeStatistics(mo_gym.make("resource-gathering-v1"), gamma=gamma)
     env.reset(seed=0)
     for action in actions:
         _, _, terminated, _, info = env.step(action)
@@ -445,7 +445,7 @@ def test_ezpickle_keeps_every_argument(env_id, kwargs, attribute, expected, clon
 
 def test_resource_gathering_invalid_move_from_home_does_not_terminate():
     """A failed step off the map from home is not a return home."""
-    env = mo_gym.make("resource-gathering-v0")
+    env = mo_gym.make("resource-gathering-v1")
     obs, _ = env.reset(seed=0)
     np.testing.assert_array_equal(obs[:2], [4, 2])
     obs, reward, terminated, truncated, _ = env.step(1)  # down from home is invalid
