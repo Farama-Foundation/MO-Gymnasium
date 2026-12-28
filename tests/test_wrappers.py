@@ -1,3 +1,4 @@
+import gymnasium as gym
 import numpy as np
 import pytest
 
@@ -241,3 +242,44 @@ def test_max_and_skip_uses_last_observations(skip, limit, action):
     finally:
         native.close()
         wrapped.close()
+
+
+@pytest.mark.parametrize("gamma", [0.0, 0.97, 1.0, np.float32(0.97), np.array([0.97])])
+@pytest.mark.parametrize("reward_dtype", [np.float32, np.float64, np.int32])
+@pytest.mark.parametrize("reward_dim", [1, 4])
+@pytest.mark.parametrize("terminated", [False, True])
+def test_record_episode_statistics_preserves_discounted_array_arithmetic(gamma, reward_dtype, reward_dim, terminated):
+    """Discounting keeps the original array promotion and episode boundaries."""
+    rewards = np.random.default_rng(4).uniform(-5.0, 9.0, (5, reward_dim)).astype(reward_dtype)
+
+    class FixedRewards(gym.Env):
+        observation_space = gym.spaces.Discrete(1)
+        action_space = gym.spaces.Discrete(1)
+        reward_space = gym.spaces.Box(-10, 10, (reward_dim,), dtype=reward_dtype)
+
+        def reset(self, *, seed=None, options=None):
+            super().reset(seed=seed)
+            self.index = 0
+            return 0, {}
+
+        def step(self, action):
+            reward = rewards[self.index]
+            self.index += 1
+            done = self.index == len(rewards)
+            return 0, reward, done and terminated, done and not terminated, {}
+
+    with MORecordEpisodeStatistics(FixedRewards(), gamma=gamma, stats_key="custom") as env:
+        for _ in range(2):
+            env.reset()
+            expected = np.zeros(reward_dim, dtype=np.float32)
+            for step, reward in enumerate(rewards):
+                _, returned_reward, end, timeout, info = env.step(0)
+                expected += reward * np.repeat(gamma**step, reward_dim)
+                np.testing.assert_array_equal(returned_reward, reward)
+                assert env.disc_episode_returns.tobytes() == expected.tobytes()
+                if end or timeout:
+                    assert info["custom"]["dr"].tobytes() == expected.tobytes()
+                    assert info["custom"]["l"] == len(rewards)
+                    assert not np.shares_memory(info["custom"]["dr"], env.disc_episode_returns)
+                else:
+                    assert "custom" not in info

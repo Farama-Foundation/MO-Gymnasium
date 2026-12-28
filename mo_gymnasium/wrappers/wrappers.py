@@ -256,9 +256,13 @@ class MORecordEpisodeStatistics(RecordEpisodeStatistics, gym.utils.RecordConstru
         self.episode_returns += rewards
 
         # CHANGE: The discounted returns are also computed here
-        self.disc_episode_returns += rewards * np.repeat(self.gamma**self.episode_lengths, self.reward_dim).reshape(
-            self.episode_returns.shape
-        )
+        discount = self.gamma**self.episode_lengths
+        if isinstance(discount, np.ndarray):
+            multiplier = np.repeat(discount, self.reward_dim).reshape(self.episode_returns.shape)
+        else:
+            # Keep an array multiplier for NumPy's array promotion rules.
+            multiplier = np.asarray([discount])
+        self.disc_episode_returns += rewards * multiplier
         self.episode_lengths += 1
 
         if terminated or truncated:
