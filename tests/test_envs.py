@@ -4,6 +4,7 @@ from unittest.mock import patch
 
 import gymnasium as gym
 import numpy as np
+import pygame
 import pytest
 from gymnasium.envs.registration import EnvSpec
 from gymnasium.utils.env_checker import check_env, data_equivalence
@@ -470,3 +471,45 @@ def test_ezpickle_keeps_every_argument(env_id, kwargs, attribute, expected, clon
     env = mo_gym.make(env_id, **kwargs).unwrapped
     copied = clone(env)
     np.testing.assert_array_equal(getattr(copied, attribute), expected)
+
+
+@pytest.mark.parametrize("other_id", ["mo_gymnasium:resource-gathering-v0", "CartPole-v1"])
+@pytest.mark.parametrize("font_reinitialized", [False, True])
+@pytest.mark.parametrize("env_id", ["fruit-tree-v0", "water-reservoir-v0"])
+def test_render_text_after_closing_another_env(env_id, font_reinitialized, other_id):
+    """Closing another env calls `pygame.quit`, which must not break an env that draws text."""
+    env = mo_gym.make(env_id, render_mode="rgb_array")
+    env.reset(seed=0)
+    env.step(env.action_space.sample())
+    expected = env.render()
+
+    other = mo_gym.make(other_id, render_mode="rgb_array")
+    other.reset(seed=0)
+    other.render()
+    other.close()
+    if font_reinitialized:  # as done by the next env that draws text
+        pygame.font.init()
+
+    np.testing.assert_array_equal(env.render(), expected)
+    env.close()
+
+
+@pytest.mark.parametrize("env_id", ["fruit-tree-v0", "water-reservoir-v0"])
+def test_render_keeps_a_custom_font(env_id):
+    """A font set by the user stays in use. It only needs a `render` method."""
+
+    class RedFont:
+        def __init__(self, font):
+            self.font = font
+
+        def render(self, text, antialias, color):
+            return self.font.render(text, antialias, (255, 0, 0))
+
+    env = mo_gym.make(env_id, render_mode="rgb_array")
+    env.reset(seed=0)
+    env.step(env.action_space.sample())
+    default = env.render()
+    env.unwrapped.font = custom = RedFont(env.unwrapped.font)
+    assert not np.array_equal(env.render(), default)
+    assert env.unwrapped.font is custom
+    env.close()

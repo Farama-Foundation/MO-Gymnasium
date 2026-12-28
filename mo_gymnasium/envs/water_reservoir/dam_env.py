@@ -192,6 +192,12 @@ class DamEnv(gym.Env, EzPickle):
 
             self.font = pygame.font.Font(path.join(path.dirname(__file__), "assets", "Minecraft.ttf"), 15)
 
+        try:
+            self.font.render("", True, (0, 0, 0))
+        except pygame.error:  # closing another env called `pygame.quit`, which invalidates existing fonts
+            pygame.font.init()
+            self.font = pygame.font.Font(path.join(path.dirname(__file__), "assets", "Minecraft.ttf"), 15)
+
         self.window.blit(self.sky_img, (0, 0))
 
         # Draw the dam
