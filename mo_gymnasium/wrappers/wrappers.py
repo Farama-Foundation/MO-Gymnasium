@@ -303,7 +303,7 @@ class MORecordEpisodeStatistics(RecordEpisodeStatistics, gym.utils.RecordConstru
         return obs, info
 
 
-class MOMaxAndSkipObservation(gym.Wrapper):
+class MOMaxAndSkipObservation(gym.Wrapper, gym.utils.RecordConstructorArgs):
     """This wrapper will return only every ``skip``-th frame (frameskipping) and return the max between the two last observations.
 
     Note: This wrapper is based on the wrapper from stable-baselines3: https://stable-baselines3.readthedocs.io/en/master/_modules/stable_baselines3/common/atari_wrappers.html#MaxAndSkipEnv
@@ -316,6 +316,7 @@ class MOMaxAndSkipObservation(gym.Wrapper):
             env (Env): The environment to apply the wrapper
             skip: The number of frames to skip
         """
+        gym.utils.RecordConstructorArgs.__init__(self, skip=skip)
         gym.Wrapper.__init__(self, env)
 
         if not np.issubdtype(type(skip), np.integer):
