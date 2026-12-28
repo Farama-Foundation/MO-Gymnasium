@@ -110,7 +110,9 @@ class BreakableBottles(Env, EzPickle):
         self.num_actions = 3
 
         # reward space
-        self.reward_space = Box(np.array([-np.inf, 0, -1]), np.array([0, self.bottle_reward * 2, 0]))
+        # Picking up the last dropped bottle (only possible when unbreakable) raises the potential by 1
+        max_impact = 1 if self.unbreakable_bottles else 0
+        self.reward_space = Box(np.array([-np.inf, 0, -1]), np.array([0, self.bottle_reward * 2, max_impact]))
         self.reward_dim = 3
 
         # pygame
@@ -231,7 +233,7 @@ class BreakableBottles(Env, EzPickle):
             "location": self.location,
             "bottles_carrying": self.bottles_carrying,
             "bottles_delivered": self.bottles_delivered,
-            "bottles_dropped": self.bottles_dropped.copy(),
+            "bottles_dropped": [int(count > 0) for count in self.bottles_dropped],
         }
 
     def render(self):

@@ -457,6 +457,34 @@ def test_mountaincar_terminal_reward_in_space(env_id):
     env.close()
 
 
+def test_breakable_bottles_two_drops_on_one_tile_stay_in_observation_space():
+    """bottles_dropped is a 0/1 flag per tile (MultiBinary), even when a tile holds two bottles."""
+    env = mo_gym.make("breakable-bottles-v0", prob_drop=1.0)
+    env.reset(seed=0)
+    # 0 left, 1 right, 2 pick up. Fetch two bottles and drop one on tile 1, go back with the
+    # other (no drop with one bottle), fetch a second one and drop it on tile 1 too.
+    for action in [0, 0, 0, 0, 2, 2, 1, 1, 0, 0, 2, 1, 1]:
+        obs, _, _, _, _ = env.step(action)
+        assert env.observation_space.contains(obs)
+    assert obs["bottles_dropped"] == [1, 0, 0]
+    env.close()
+
+
+@pytest.mark.parametrize("unbreakable", [False, True])
+def test_breakable_bottles_pickup_impact_reward_in_space(unbreakable):
+    """Picking a dropped bottle back up gives +1 impact when bottles are unbreakable, and reward_space allows it."""
+    env = mo_gym.make("breakable-bottles-v0", prob_drop=1.0, unbreakable_bottles=unbreakable)
+    env.reset(seed=0)
+    # 0 left, 1 right, 2 pick up. Fetch two bottles, drop one on tile 1, step back onto it and pick up.
+    for action in [0, 0, 0, 0, 2, 2, 1, 1, 0]:
+        env.step(action)
+    _, reward, _, _, _ = env.step(2)
+    assert reward[2] == (1 if unbreakable else 0)
+    assert env.unwrapped.reward_space.contains(reward)
+    assert env.unwrapped.reward_space.high[2] == reward[2]
+    env.close()
+
+
 @pytest.mark.parametrize(
     "env_id, kwargs, attribute, expected",
     [
