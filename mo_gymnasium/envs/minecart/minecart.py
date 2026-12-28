@@ -724,15 +724,17 @@ class Mine:
 
     def distribution_means(self):
         """
-        Computes the mean of the truncated normal distributions
+        Computes the mean of each resource returned by `mine`, which keeps a negative draw as 0
         """
         means = np.zeros(len(self.distributions))
 
         for i, dist in enumerate(self.distributions):
             mean, std = dist.args
-            means[i] = truncated_mean(mean, std, 0, float("inf"))
-            if np.isnan(means[i]):
-                means[i] = 0
+            if std == 0:
+                means[i] = max(0.0, mean)
+            else:
+                z = mean / std
+                means[i] = mean * scipy.stats.norm.cdf(z) + std * scipy.stats.norm.pdf(z)
         return means
 
 
