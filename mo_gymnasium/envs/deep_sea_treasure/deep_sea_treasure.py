@@ -92,7 +92,7 @@ class DeepSeaTreasure(gym.Env, EzPickle):
     The Deep Sea Treasure environment is classic MORL problem in which the agent controls a submarine in a 2D grid world.
 
     ## Observation Space
-    The observation space is a 2D discrete box with values in [0, 10] for the x and y coordinates of the submarine.
+    The default observation is the submarine's (row, column) in [0, 10] on each axis. On the mirrored map, columns range from 0 to 19.
 
     ## Action Space
     The actions is a discrete space where:
@@ -107,7 +107,7 @@ class DeepSeaTreasure(gym.Env, EzPickle):
     - time penalty: -1 at each time step
 
     ## Starting State
-    The starting state is always the same: (0, 0)
+    The submarine starts at (0, 0) on the convex and concave maps and at (0, 10) on the mirrored map.
 
     ## Episode Termination
     The episode terminates when the agent reaches a treasure.
@@ -153,12 +153,10 @@ class DeepSeaTreasure(gym.Env, EzPickle):
         }
 
         # state space specification: 2-dimensional discrete box
-        obs_type = np.float32 if self.float_state else np.int32
+        high = np.array(self.sea_map.shape, dtype=np.int32) - 1
         if self.float_state:
-            high = ((np.array(self.sea_map.shape) - 1) * 0.1).astype(obs_type)
-            self.observation_space = Box(low=0.0, high=high, shape=(2,), dtype=obs_type)
-        else:
-            self.observation_space = Box(low=0, high=len(self.sea_map[0]), shape=(2,), dtype=obs_type)
+            high = (high * 0.1).astype(np.float32)
+        self.observation_space = Box(low=0, high=high, dtype=high.dtype)
 
         # action space specification: 1 dimension, 0 up, 1 down, 2 left, 3 right
         self.action_space = Discrete(4)
