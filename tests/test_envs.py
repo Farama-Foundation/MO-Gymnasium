@@ -1,4 +1,5 @@
 import copy
+import json
 import pickle
 from unittest.mock import patch
 
@@ -87,6 +88,32 @@ def test_minecart_mined_ore_follows_reset_seed():
     assert np.any(first[-2][-2:] > 0), "the plan must mine something"
     for a, b in zip(first, second):
         np.testing.assert_array_equal(a, b)
+
+
+@pytest.mark.parametrize("ore_cnt", [1, 2, 3])
+def test_minecart_observation_space_follows_ore_count(tmp_path, ore_cnt):
+    """A custom config with another number of ores gets an observation space of the matching size."""
+    config = {
+        "ore_cnt": ore_cnt,
+        "capacity": 1.5,
+        "mine_cnt": 1,
+        "ore_colors": [[100, 100, 100]] * ore_cnt,
+        "mines": [{"x": 0.84, "y": 0.84, "distributions": [[0.1, 0.0]] * ore_cnt}],
+    }
+    path = tmp_path / "mine_config.json"
+    path.write_text(json.dumps(config))
+
+    env = mo_gym.make("minecart-v0", config=str(path))
+    assert env.observation_space == gym.spaces.Box(-1.0, 1.0, shape=(5 + ore_cnt,), dtype=np.float32)
+    obs, _ = env.reset(seed=0)
+    assert env.observation_space.contains(obs)
+    # Drive to the mine, brake and mine, as in test_minecart_mined_ore_follows_reset_seed.
+    for action in [3, 3, 3, 5, 5, 4, 0]:
+        obs, reward, _, _, _ = env.step(action)
+        assert env.observation_space.contains(obs)
+        assert env.unwrapped.reward_space.contains(reward)
+    assert np.all(obs[5:] > 0), "the plan must mine all the ores"
+    env.close()
 
 
 def test_four_room_start_cell_follows_reset_seed():

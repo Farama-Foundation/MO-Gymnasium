@@ -93,11 +93,11 @@ class Minecart(gym.Env, EzPickle):
     From [Abels et al. 2019](https://arxiv.org/abs/1809.07803v2).
 
     ## Observation Space
-    The observation is a 7-dimensional vector containing the following information:
+    The observation is a (5 + ore_cnt)-dimensional vector, 7-dimensional with the default two ores, containing the following information:
     - 2D position of the cart
     - Speed of the cart
     - sin and cos of the cart's orientation
-    - porcentage of the capacity of the cart filled
+    - percentage of the capacity of the cart filled by each of the ores
     If image_observation is True, the observation is a 3D image of the environment.
 
     ## Action Space
@@ -190,7 +190,9 @@ class Minecart(gym.Env, EzPickle):
                 dtype=np.uint8,
             )
         else:
-            self.observation_space = Box(-np.ones(7), np.ones(7), dtype=np.float32)
+            # position (2), speed, sin and cos of the orientation, then the content for each of the ores
+            obs_dim = 5 + self.ore_cnt
+            self.observation_space = Box(-np.ones(obs_dim), np.ones(obs_dim), dtype=np.float32)
 
         self.action_space = Discrete(6)
         self.reward_space = Box(
