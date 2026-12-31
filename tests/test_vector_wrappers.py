@@ -253,6 +253,32 @@ def test_mo_async_step_after_explicit_reset(shared_memory, masked_reset):
         envs.close()
 
 
+@pytest.mark.parametrize("copy", [True, False])
+def test_episode_mask_survives_partial_reset(copy):
+    envs = MORecordEpisodeStatistics(
+        MOSyncVectorEnv([lambda: mo_gym.make("deep-sea-treasure-v0") for _ in range(2)], copy=copy)
+    )
+    try:
+        envs.reset(seed=42)
+        _, rewards, terminated, truncated, info = envs.step([1, 3])
+        np.testing.assert_array_equal(terminated, [True, False])
+        np.testing.assert_array_equal(truncated, [False, False])
+        np.testing.assert_array_equal(info["_episode"], [True, False])
+        expected_rewards = rewards.copy()
+        expected_returns = info["episode"]["r"].copy()
+        expected_discounted_returns = info["episode"]["dr"].copy()
+
+        envs.reset(options={"reset_mask": np.array([True, False])})
+
+        np.testing.assert_array_equal(envs.prev_dones, [False, False])
+        np.testing.assert_array_equal(info["_episode"], [True, False])
+        np.testing.assert_array_equal(rewards, expected_rewards)
+        np.testing.assert_array_equal(info["episode"]["r"], expected_returns)
+        np.testing.assert_array_equal(info["episode"]["dr"], expected_discounted_returns)
+    finally:
+        envs.close()
+
+
 @pytest.mark.parametrize("kind", ["sync", "async_shared", "async_serial"])
 @pytest.mark.parametrize("retained", [0, 1])
 @pytest.mark.parametrize("gamma", [0.0, 0.5, 1.0])
