@@ -463,7 +463,9 @@ class MORecordEpisodeStatistics(RecordEpisodeStatistics):
         )
         self.episode_lengths[episode_steps] += 1
 
-        self.prev_dones = dones = np.logical_or(terminations, truncations)
+        dones = np.logical_or(terminations, truncations)
+        # Masked reset mutates prev_dones, so keep it separate from the returned mask.
+        self.prev_dones = dones.copy()
         num_dones = np.sum(dones)
         if num_dones:
             if self._stats_key in infos or f"_{self._stats_key}" in infos:
