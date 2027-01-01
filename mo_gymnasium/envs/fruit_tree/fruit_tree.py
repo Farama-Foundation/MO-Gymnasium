@@ -401,6 +401,12 @@ class FruitTreeEnv(gym.Env, EzPickle):
                 filename = path.join(path.dirname(__file__), "assets", "marker_agent.png")
                 self.agent_img = pygame.transform.scale(pygame.image.load(filename), self.node_square_size)
 
+        try:
+            self.font.render("", True, (0, 0, 0))
+        except pygame.error:  # closing another env called `pygame.quit`, which invalidates existing fonts
+            pygame.font.init()
+            self.font = pygame.font.SysFont(None, self.font_size)
+
         canvas = pygame.Surface(self.window_size)
         canvas.fill((255, 255, 255))  # White
 
