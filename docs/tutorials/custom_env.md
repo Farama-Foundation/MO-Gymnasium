@@ -16,14 +16,24 @@ Create an environment class that inherits from [`gymnasium.Env`](https://gymnasi
 * (optional) `pareto_front(self, gamma: float)` - Returns the discounted Pareto front of the environment if known. This is very useful for computing some multi-ojective metrics such as Inverted Generational Distance (IGD).
 
 ### 2. Register the environment
-Register the environment in the [registry](https://gymnasium.farama.org/api/registry/). This is done by adding the following line to the `__init__.py` file in your env directory:
+If you defined `MyEnv` in `mo_gymnasium/envs/my_env_dir/my_env_file.py`, register it in `mo_gymnasium/envs/my_env_dir/__init__.py`:
+
 ```python
 from gymnasium.envs.registration import register
+
 register(
-    id='my_env_v0',
-    entry_point='mo_gymnasium.envs.my_env_dir.my_env_file:MyEnv',
+    id="my-env-v0",
+    entry_point="mo_gymnasium.envs.my_env_dir.my_env_file:MyEnv",
 )
 ```
+
+Then add the following import to `mo_gymnasium/envs/__init__.py`:
+
+```python
+import mo_gymnasium.envs.my_env_dir
+```
+
+This runs `register()` when you import `mo_gymnasium`. Without it, `mo_gymnasium.make("my-env-v0")` can't find the environment in the [registry](https://gymnasium.farama.org/api/registry/).
 
 ### 3. Test the environment
 If your environment is registered within the MO-Gymnasium repository (step 2), it should be automatically pulled for testing when you run `pytest`.
@@ -32,5 +42,5 @@ If your environment is registered within the MO-Gymnasium repository (step 2), i
 See our [API documentation](https://mo-gymnasium.farama.org/introduction/api/), but essentially:
 ```python
 import mo_gymnasium
-env = mo_gymnasium.make('my_env_v0')
+env = mo_gymnasium.make("my-env-v0")
 ```
